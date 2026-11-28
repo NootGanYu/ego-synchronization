@@ -1,7 +1,7 @@
 <template>
   <v-container
-    class="mt-2"
-    :style="{maxWidth: '500px'}">
+    class="overview pt-4"
+    :style="{maxWidth: '480px'}">
     <template v-if="loading && !Object.keys(accountData).length">
       <div
         class="ma-16 mx-auto"
@@ -40,19 +40,24 @@
           {{ t('DescriptionNoAccount') }}
         </div>
       </v-container>
-      <v-container class="d-flex flex-row pa-0">
+      <v-container class="d-flex flex-row pa-0 overview-actions">
         <v-btn
-          class="flex-grow-1 me-1"
+          class="flex-grow-1 me-2"
           color="primary"
+          rounded
+          height="44"
           :to="{ name: routes.NEW_ACCOUNT }"
           target="_blank">
-          <v-icon aria-hidden="true">
+          <v-icon left small aria-hidden="true">
             mdi-plus
           </v-icon>
           {{ t('LabelNewAccount') }}
         </v-btn>
         <v-btn
-          class="me-1"
+          class="me-2"
+          outlined
+          rounded
+          height="44"
           :title="t('LabelImportExport')"
           :aria-label="t('LabelImportExport')"
           :to="{ name: routes.IMPORTEXPORT }"
@@ -62,6 +67,9 @@
           </v-icon>
         </v-btn>
         <v-btn
+          outlined
+          rounded
+          height="44"
           :title="t('LabelSyncall')"
           :aria-label="t('LabelSyncall')"
           @click="clickSyncAll">
@@ -106,5 +114,22 @@ export default {
   position: absolute;
   bottom: 0;
   inset-inline-end: 20px;
+}
+
+.overview {
+  padding-inline: 16px !important;
+}
+
+.overview-actions {
+  gap: 0;
+}
+
+.overview ::v-deep .v-btn--rounded {
+  border-radius: 12px !important;
+}
+
+.overview-actions ::v-deep .v-btn--outlined {
+  border-color: #e3e9f2 !important;
+  color: #64748b !important;
 }
 </style>

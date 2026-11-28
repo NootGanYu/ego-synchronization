@@ -6,7 +6,22 @@ Vue.use(Vuetify)
 
 const opts = {
   theme: {
-    dark: Boolean(window.matchMedia('(prefers-color-scheme: dark)').matches),
+    // Always use the light theme: the popup is part of the browser chrome and
+    // should look the same regardless of the OS color scheme.
+    dark: false,
+    themes: {
+      light: {
+        primary: '#2563eb',
+        secondary: '#64748b',
+        accent: '#4f46e5',
+        error: '#dc2626',
+        info: '#0284c7',
+        success: '#16a34a',
+        warning: '#d97706',
+        background: '#f6f7fb',
+        surface: '#ffffff',
+      },
+    },
   },
 }
 

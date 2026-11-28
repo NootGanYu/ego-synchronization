@@ -1,206 +1,194 @@
 <template>
   <v-card
     :loading="Boolean(account.data.syncing)"
-    color="light-blue-lighten-5">
+    class="account-card">
     <template #progress>
       <v-progress-linear
         v-if="account.data.syncing"
         :value="account.data.syncing * 100 || 0" />
     </template>
-    <v-container class="pa-4">
-      <v-row
-        no-gutters
-        class="flex-column">
-        <v-col>
-          <v-row
-            no-gutters
-            class="account-card__header">
-            <v-col class="flex-grow-1">
-              <div class="overline">
-                {{ account.data.type }}
-              </div>
-              <div
-                class="text-h6"
-                role="heading"
-                aria-level="2">
-                <v-icon
-                  v-if="account.data.localRoot === 'tabs'"
-                  color="primary"
-                  aria-hidden="true">
-                  mdi-tab
-                </v-icon>
-                <v-icon
-                  v-else
-                  color="primary"
-                  aria-hidden="true">
-                  mdi-folder
-                </v-icon>
-                {{ folderName }}
-              </div>
-              <div class="caption">
-                {{ uri }}
-              </div>
-            </v-col>
-            <v-col class="align-end flex-grow-0 account-card__statusColumn">
-              <div class="pa-3 d-inline-block font-weight-light body-2">
-                <v-icon
-                  :color="statusColor"
-                  :class="{ spinning: account.data.syncing }"
-                  aria-hidden="true">
-                  {{ statusIcon }}
-                </v-icon>
-                <span :style="{ color: statusColor }">{{ statusLabel }}</span>
-              </div>
-            </v-col>
-          </v-row>
-        </v-col>
-        <v-col class="mt-3">
-          <v-alert
-            dense
-            dark
-            outlined
-            :icon="false"
-            :type="statusType"
-            class="pa-2 text-caption">
-            {{ statusDetail }}
-            <div
-              v-if="account.data.ignoredBookmarks"
-              class="mt-1">
-              {{ t('DescriptionIgnoredBookmarks', [String(account.data.ignoredBookmarks)]) }}
-            </div>
-            <template v-if="account.data.error">
-              <v-btn
-                :color="statusType"
-                class="float-end ms-1 mt-1"
-                x-small
-                target="_blank"
-                href="https://github.com/floccusaddon/floccus/issues">
-                {{ t('LabelReportproblem') }}
-              </v-btn>
-              <v-btn
-                :color="statusType"
-                class="float-end ms-1 mt-1"
-                x-small
-                target="_blank"
-                href="https://floccus.org/faq/">
-                {{ t('LabelFaq') }}
-              </v-btn>
-              <v-btn
-                :color="statusType"
-                class="float-end ms-1 mt-1"
-                x-small
-                @click="onGetLogs">
-                {{ t('LabelDebuglogs') }}
-              </v-btn>
-            </template>
-            <template v-if="needsAuthorization">
-              <v-btn
-                :color="statusType"
-                class="float-end ms-1 mt-1"
-                x-small
-                :to="{
-                  name: routes.ACCOUNT_OPTIONS,
-                  params: { accountId: account.id },
-                }"
-                target="_blank">
-                {{ t('LabelAuthorize') }}
-              </v-btn>
-            </template>
-            <template v-if="status === 'scheduled'">
-              <v-btn
-                :color="statusType"
-                class="float-end"
-                x-small
-                @click="onForceSync">
-                {{ t('LabelScheduledforcesync') }}
-              </v-btn>
-            </template>
-          </v-alert>
-          <v-alert
-            v-if="legacyWarning"
-            dense
-            outlined
-            :type="'warning'">
-            {{ legacyWarning }}
-          </v-alert>
-          <v-alert
-            v-if="!account.data.failsafe"
-            dense
-            outlined
-            :type="'warning'">
-            {{ t('StatusFailsafeoff') }}
-          </v-alert>
-        </v-col>
-        <v-col>
-          <v-row
-            no-gutters
-            class="mt-2 account-card__footer">
-            <v-col class="d-flex flex-row account-card__options">
-              <v-btn
-                small
-                class="ma-1"
-                :to="{
-                  name: routes.ACCOUNT_OPTIONS,
-                  params: { accountId: account.id },
-                }"
-                target="_blank">
-                <v-icon aria-hidden="true">
-                  mdi-cog
-                </v-icon>
-                {{ t('LabelOptions') }}
-              </v-btn>
-            </v-col>
-            <v-col class="d-flex flex-row justify-end account-card__actions">
-              <v-btn
-                class="ma-1 ms-0"
-                small
-                :disabled="account.data.syncing || account.data.scheduled"
-                :title="t('LabelSyncDownOnce')"
-                :aria-label="t('LabelSyncDownOnce')"
-                @click="onTriggerSyncDown">
-                <v-icon aria-hidden="true">
-                  mdi-arrow-down-bold
-                </v-icon>
-              </v-btn>
-              <v-btn
-                class="ma-1"
-                small
-                :disabled="account.data.syncing || account.data.scheduled"
-                :title="t('LabelSyncUpOnce')"
-                :aria-label="t('LabelSyncUpOnce')"
-                @click="onTriggerSyncUp">
-                <v-icon aria-hidden="true">
-                  mdi-arrow-up-bold
-                </v-icon>
-              </v-btn>
-              <v-btn
-                v-if="!account.data.syncing"
-                :disabled="account.data.scheduled"
-                class="primary ma-1"
-                small
-                :title="t('LabelSyncnow')"
-                :aria-label="t('LabelSyncnow')"
-                @click="onTriggerSync">
-                <v-icon aria-hidden="true">
-                  mdi-sync
-                </v-icon>
-              </v-btn>
-              <v-btn
-                v-else
-                class="ma-1 me-0"
-                small
-                :title="t('LabelCancelsync')"
-                :aria-label="t('LabelCancelsync')"
-                @click="onCancelSync">
-                <v-icon aria-hidden="true">
-                  mdi-cancel
-                </v-icon>
-              </v-btn>
-            </v-col>
-          </v-row>
-        </v-col>
-      </v-row>
-    </v-container>
+    <div class="account-card__body">
+      <div class="account-card__header">
+        <div class="account-card__main">
+          <div class="account-card__type">
+            {{ account.data.type }}
+          </div>
+          <div
+            class="account-card__title"
+            role="heading"
+            aria-level="2">
+            <v-icon
+              v-if="account.data.localRoot === 'tabs'"
+              color="primary"
+              small
+              aria-hidden="true">
+              mdi-tab
+            </v-icon>
+            <v-icon
+              v-else
+              color="primary"
+              small
+              aria-hidden="true">
+              mdi-folder
+            </v-icon>
+            {{ folderName }}
+          </div>
+          <div class="account-card__uri">
+            {{ uri }}
+          </div>
+        </div>
+        <div
+          class="account-card__status"
+          :style="{ color: statusColor, background: statusBackground }">
+          <span
+            class="account-card__dot"
+            :class="{ pulsing: account.data.syncing }"
+            :style="{ background: statusColor }" />
+          <span>{{ statusLabel }}</span>
+        </div>
+      </div>
+
+      <div :class="['status-detail', 'status-detail--' + statusType]">
+        {{ statusDetail }}
+        <div
+          v-if="account.data.ignoredBookmarks"
+          class="mt-1">
+          {{ t('DescriptionIgnoredBookmarks', [String(account.data.ignoredBookmarks)]) }}
+        </div>
+        <template v-if="account.data.error">
+          <v-btn
+            text
+            x-small
+            :color="statusType"
+            class="ms-1 mt-1"
+            target="_blank"
+            href="https://github.com/floccusaddon/floccus/issues">
+            {{ t('LabelReportproblem') }}
+          </v-btn>
+          <v-btn
+            text
+            x-small
+            :color="statusType"
+            class="ms-1 mt-1"
+            target="_blank"
+            href="https://floccus.org/faq/">
+            {{ t('LabelFaq') }}
+          </v-btn>
+          <v-btn
+            text
+            x-small
+            :color="statusType"
+            class="ms-1 mt-1"
+            @click="onGetLogs">
+            {{ t('LabelDebuglogs') }}
+          </v-btn>
+        </template>
+        <template v-if="needsAuthorization">
+          <v-btn
+            text
+            x-small
+            :color="statusType"
+            class="ms-1 mt-1"
+            :to="{
+              name: routes.ACCOUNT_OPTIONS,
+              params: { accountId: account.id },
+            }"
+            target="_blank">
+            {{ t('LabelAuthorize') }}
+          </v-btn>
+        </template>
+        <template v-if="status === 'scheduled'">
+          <v-btn
+            text
+            x-small
+            :color="statusType"
+            class="mt-1"
+            @click="onForceSync">
+            {{ t('LabelScheduledforcesync') }}
+          </v-btn>
+        </template>
+      </div>
+      <div
+        v-if="legacyWarning"
+        class="status-detail status-detail--warning">
+        {{ legacyWarning }}
+      </div>
+      <div
+        v-if="!account.data.failsafe"
+        class="status-detail status-detail--warning">
+        {{ t('StatusFailsafeoff') }}
+      </div>
+
+      <div class="account-card__footer">
+        <v-btn
+          text
+          small
+          class="account-card__option"
+          :to="{
+            name: routes.ACCOUNT_OPTIONS,
+            params: { accountId: account.id },
+          }"
+          target="_blank">
+          <v-icon small left aria-hidden="true">
+            mdi-cog-outline
+          </v-icon>
+          {{ t('LabelOptions') }}
+        </v-btn>
+        <div class="account-card__actions">
+          <v-btn
+            icon
+            small
+            :disabled="account.data.syncing || account.data.scheduled"
+            :title="t('LabelSyncDownOnce')"
+            :aria-label="t('LabelSyncDownOnce')"
+            @click="onTriggerSyncDown">
+            <v-icon small aria-hidden="true">
+              mdi-arrow-down
+            </v-icon>
+          </v-btn>
+          <v-btn
+            icon
+            small
+            :disabled="account.data.syncing || account.data.scheduled"
+            :title="t('LabelSyncUpOnce')"
+            :aria-label="t('LabelSyncUpOnce')"
+            @click="onTriggerSyncUp">
+            <v-icon small aria-hidden="true">
+              mdi-arrow-up
+            </v-icon>
+          </v-btn>
+          <v-btn
+            v-if="!account.data.syncing"
+            rounded
+            small
+            color="primary"
+            class="account-card__sync"
+            :disabled="account.data.scheduled"
+            :title="t('LabelSyncnow')"
+            :aria-label="t('LabelSyncnow')"
+            @click="onTriggerSync">
+            <v-icon small left aria-hidden="true">
+              mdi-sync
+            </v-icon>
+            {{ t('LabelSyncnow') }}
+          </v-btn>
+          <v-btn
+            v-else
+            rounded
+            small
+            color="error"
+            class="account-card__sync"
+            :title="t('LabelCancelsync')"
+            :aria-label="t('LabelCancelsync')"
+            @click="onCancelSync">
+            <v-icon small left aria-hidden="true">
+              mdi-cancel
+            </v-icon>
+            {{ t('LabelCancelsync') }}
+          </v-btn>
+        </div>
+      </div>
+    </div>
   </v-card>
 </template>
 
@@ -224,13 +212,22 @@ export default {
     return {
       rootPath: '',
       statusColors: {
-        disabled: 'rgb(125, 114, 128)',
-        ok: '#3d8e39',
-        error: '#8e3939',
-        authorize: '#8e6739',
-        syncing: '#2196F3',
-        scheduled: '#2196F3',
-        pending: '#d32f2f',
+        disabled: '#64748b',
+        ok: '#15803d',
+        error: '#b91c1c',
+        authorize: '#b45309',
+        syncing: '#2563eb',
+        scheduled: '#2563eb',
+        pending: '#b91c1c',
+      },
+      statusBackgrounds: {
+        disabled: '#f1f5f9',
+        ok: '#f0fdf4',
+        error: '#fef2f2',
+        authorize: '#fffbeb',
+        syncing: '#eff6ff',
+        scheduled: '#eff6ff',
+        pending: '#fef2f2',
       },
       statusIcons: {
         disabled: 'mdi-sync-off',
@@ -314,6 +311,9 @@ export default {
     },
     statusColor() {
       return this.statusColors[this.status]
+    },
+    statusBackground() {
+      return this.statusBackgrounds[this.status]
     },
     statusLabel() {
       return this.statusLabels[this.status]
@@ -435,40 +435,143 @@ export default {
 </script>
 
 <style scoped>
-.spinning {
-  animation: spin 2s infinite linear;
+.account-card {
+  border: 1px solid #edf0f6 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-@media (min-width: 420px) {
-  .account-card__statusColumn {
-    min-width: max-content;
-  }
+.account-card:hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07) !important;
+  border-color: #e3e9f2 !important;
 }
 
-@media (max-width: 419px) {
-  .account-card__header {
-    flex-direction: column;
-  }
-  .account-card__footer {
-    flex-direction: column !important;
-  }
-  .account-card__actions {
-    flex-direction: column !important;
-  }
-  .account-card__actions .ms-0 {
-    margin-inline-start: 4px !important;
-  }
-  .account-card__options {
-    flex-direction: column !important;
-  }
+.account-card__body {
+  padding: 16px 18px 14px;
 }
 
-@keyframes spin {
-  0% {
-    transform: rotate(360deg);
+.account-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.account-card__main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.account-card__type {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a3adbe;
+}
+
+.account-card__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  color: #101828;
+  line-height: 1.35;
+}
+
+.account-card__uri {
+  margin-top: 3px;
+  font-size: 0.75rem;
+  color: #8b95a7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-card__status {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.account-card__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.pulsing {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.status-detail {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f6f8fc;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: #5b6474;
+}
+
+.status-detail--error {
+  background: #fef2f2;
+}
+
+.status-detail--warning {
+  background: #fffaeb;
+}
+
+.status-detail--success {
+  background: #f2fbf5;
+}
+
+.account-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.account-card__option {
+  color: #8b95a7 !important;
+  padding-inline: 8px !important;
+  font-weight: 500;
+}
+
+.account-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.account-card__actions .v-btn--icon {
+  color: #8b95a7 !important;
+}
+
+.account-card__sync {
+  margin-inline-start: 6px;
+  padding-inline: 14px !important;
+  letter-spacing: 0;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
   }
-  99.9% {
-    transform: rotate(0deg);
+  50% {
+    opacity: 0.35;
   }
 }
 </style>
