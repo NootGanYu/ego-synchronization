@@ -67,7 +67,7 @@
     "gulp": "4.x",
     "gulp-rename": "^2.0.0",
     "gulp-tap": "^1.0.1",
-    "gulp-zip": "^5.0.2",
+    "gulp-zip": "^6.1.0",
     "htpasswd": "^2.4.6",
     "json-loader": "^0.5.7",
     "mini-css-extract-plugin": "^2.9.4",
