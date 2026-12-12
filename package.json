@@ -81,7 +81,7 @@
     "selenium-webdriver": "4.x",
     "sql.js": "^1.14.2",
     "ts-loader": "^9.2.6",
-    "typescript": "5.x",
+    "typescript": "7.x",
     "vue-loader": "^15.10.0",
     "vue-style-loader": "^4.1.3",
     "vuetify-loader": "1.x",
