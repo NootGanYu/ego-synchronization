@@ -96,7 +96,7 @@
     "@capacitor/android": "8.x",
     "@capacitor/app": "8.x",
     "@capacitor/browser": "8.x",
-    "@capacitor/core": "8.x",
+    "@capacitor/core": "9.x",
     "@capacitor/device": "8.x",
     "@capacitor/filesystem": "8.x",
     "@capacitor/ios": "8.x",
