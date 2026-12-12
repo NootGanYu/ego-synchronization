@@ -104,7 +104,7 @@
     "@capacitor/network": "8.x",
     "@capacitor/preferences": "8.x",
     "@capacitor/share": "8.x",
-    "@capacitor/splash-screen": "8.x",
+    "@capacitor/splash-screen": "9.x",
     "@isomorphic-git/lightning-fs": "4.x",
     "@jcoreio/async-throttle": "1.6.1",
     "async-lock": "^1.2.8",
