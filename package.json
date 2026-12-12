@@ -125,7 +125,7 @@
     "random": "^2.2.0",
     "@mindlib-capacitor/send-intent": "8.x",
     "stream-browserify": "^3.0.0",
-    "throttle-debounce": "^2.3.0",
+    "throttle-debounce": "^5.0.2",
     "ts-xxhash": "^1.0.6",
     "vue": "^2.7.0",
     "vue-router": "^3.4.9",
