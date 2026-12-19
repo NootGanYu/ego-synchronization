@@ -1,186 +1,75 @@
-# ego-synchronization
+# 书签同步 · ego-synchronization
 
-> 基于 [Floccus](https://github.com/floccusaddon/floccus) 5.14.0 的个人定制分支：
-> 重做浅色 UI，并配合自托管 WebDAV 为 **ego lite** 等 Chromium 浏览器提供跨设备书签同步。
+在 ego lite、Google Chrome 和 Microsoft Edge 之间同步书签或标签页。这个版本基于 [Floccus 5.14.0](https://github.com/floccusaddon/floccus)，提供简体中文界面。点开工具栏图标，就能查看上次同步时间、添加配置和修改设置。
 
-- 上游项目：[floccusaddon/floccus](https://github.com/floccusaddon/floccus)
-- 上游许可证：MPL-2.0（本仓库沿用）
-- 本仓库为**私有定制分支**，不随上游更新自动合并
+**[下载最新版扩展 ZIP](https://github.com/NootGanYu/ego-synchronization/releases/latest/download/floccus-ego-sync.zip)**　·　[版本说明与校验文件](https://github.com/NootGanYu/ego-synchronization/releases/latest)　·　[Windows 安装指南](doc/windows-client.md)
 
----
+<p align="center">
+  <img src="doc/screenshots/overview.png" width="420" alt="书签同步首页，显示书签栏的同步状态、上次同步时间和双向合并方式">
+</p>
 
-## 1. 为什么有这个仓库
+## 首次安装
 
-ego lite 不支持账号级书签同步（官方 issue #500 / #509），Chromium 自带同步也被关闭。
-因此采用下面的方案：
+1. 下载上方的 **`floccus-ego-sync.zip`**，解压到一个准备长期保留的文件夹。安装包已经编译好，GitHub 自动生成的 `Source code` 压缩包仅供开发使用。
+2. 在 ego lite 或 Chrome 中打开 `chrome://extensions`。Edge 用户打开 `edge://extensions`。
+3. 开启「开发者模式」，点击「加载已解压的扩展程序」，选中**直接包含 `manifest.json` 的文件夹**。
+4. 把「Floccus 书签同步」固定到工具栏，点击图标，选择「添加配置」。
 
-```
-浏览器扩展 Floccus  ⇄  HTTPS  ⇄  nginx  ⇄  rclone WebDAV (Docker)  ⇄  bookmarks.xbel
-```
+> **升级已有版本**　先备份书签，并从「导入与导出」保存配置。等同步完成，把新 ZIP 解压后的文件覆盖到原安装目录，再到扩展管理页点「重新加载」。保留原目录和扩展，避免卸载重装或让两个扩展同时写入同一份书签文件。配置导出文件可能包含登录信息，请妥善保管。
 
-Floccus 是 Manifest V3 扩展，可在 ego lite / Chrome / Edge 等 Chromium 浏览器中安装；
-书签以 XBEL 文件形式保存在自己服务器的 WebDAV 目录中，不经过第三方服务。
+## 在扩展里管理同步
 
-## 2. 本分支做了什么
+| 添加配置 | 同步设置 |
+| :---: | :---: |
+| <img src="doc/screenshots/add-profile.png" width="370" alt="添加配置的第一步，选中 WebDAV 共享"> | <img src="doc/screenshots/settings.png" width="370" alt="同步设置的五个标签页，当前显示定时同步、仅提醒和同步策略"> |
 
-仅改动 UI，不改同步逻辑：
+「添加配置」依次引导你选择服务、命名、连接、指定同步内容和设置同步方式。使用需要登录授权的服务时，浏览器会打开服务商的授权页。
 
-| 文件 | 改动 |
+已有配置可点「设置」，在**连接、内容、同步、高级、管理**之间切换。跨标签修改后点击「保存更改」。如果希望先确认变化再同步，可在「同步」中开启「仅提醒，不自动同步」。
+
+## 配置 WebDAV
+
+准备一个可以读写的 WebDAV 目录。已有服务可以直接使用，也可以按[自建 WebDAV 指南](doc/webdav.md)部署 Docker、rclone 和 nginx。首次同步前，请分别导出各设备的书签作为备份。
+
+| 步骤 | 示例 |
 | --- | --- |
-| `src/ui/plugins/vuetify.js` | 强制浅色主题，自定义配色 |
-| `src/ui/App.vue` | 移除顶部捐赠条与页脚捐赠入口；注入全局浅色样式；标签页打开时限制为 560px 居中列 |
-| `src/ui/views/Overview.vue` | 配置列表与操作区重新排版 |
-| `src/ui/components/AccountCard.vue` | 卡片改为轻盈留白风（大圆角、浅阴影、状态色点胶囊） |
-| `html/options.html` | 页面/滚动条改为浅色 |
+| 1. 服务 | 选择「WebDAV 共享」 |
+| 2. 名称 | 填写方便识别的名称，例如「个人 WebDAV」 |
+| 3. 连接 | 填写目录地址 `https://dav.example.com/floccus/` 及自己的用户名和密码 |
+| 4. 内容 | 书签文件填 `bookmarks.xbel`，格式选 XBEL，本地选择「书签栏」 |
+| 5. 同步 | 首次使用建议选「双向合并」，按需开启启动时同步或每 15 分钟同步，点击「添加配置」 |
 
-功能行为与上游 5.14.0 一致。
+回到首页，点击「立即同步」。看到「同步正常」后，在第二台设备上使用相同的 WebDAV 地址、账号和文件路径，重新选择这台设备的本地书签文件夹。若使用文件加密，两端需要填写相同的加密密码。
 
-## 3. 构建与加载（开发）
+**同步会传播删除操作。** 请保留独立的历史备份。若浏览器自带的同步也在管理同一批书签，建议只保留一套同步方式。
 
-要求：Node.js 24+，npm。
+## 常见问题
+
+| 现象 | 检查方法 |
+| --- | --- |
+| 加载时找不到清单文件 | 检查所选目录的第一层是否包含 `manifest.json`，以及下载的是否为 `floccus-ego-sync.zip` |
+| 升级后看不到原配置 | 确认浏览器用户配置和扩展安装路径与升级前一致。先保留原文件夹，再检查扩展是否被禁用 |
+| 导入配置后报 E038 | 在「设置 → 内容」里重新选择本地书签文件夹。手工构造的导入文件中，`localRoot` 应是字符串 ID，例如 `"1"` |
+| 同步报 E018，服务端有 `MOVE 403` | 检查登录信息及 [nginx 的路径转发](doc/webdav.md#为什么-proxy_pass-不能带尾斜杠) |
+| 同步报 E034 | 检查 XBEL 文件是否损坏，特别是手工编辑后是否丢失 `DOCTYPE`。优先从备份恢复 |
+| 出现重复书签 | 检查商店版、本扩展和浏览器自带同步是否同时启用 |
+
+## 从源码构建
+
+使用 Node.js 24 和 npm，在仓库根目录执行以下命令。此流程只构建扩展所需资源，无需准备移动端开发环境。
 
 ```bash
 npm ci
-
-# 只构建扩展本体（推荐；跳过 Capacitor 原生步骤，无需 CocoaPods）
 npx gulp build
-
-# 组装可加载目录
-mkdir -p ../floccus-unpacked
-cp -R dist icons _locales lib ../floccus-unpacked/
-cp manifest.chrome.json ../floccus-unpacked/manifest.json
+mkdir -p builds/unpacked
+cp -R dist icons _locales lib builds/unpacked/
+cp manifest.chrome.json builds/unpacked/manifest.json
 ```
 
-加载方式：
+加载 `builds/unpacked`。修改代码后，重新构建并复制文件，再到扩展管理页重新加载。Windows 用户可以参考 [PowerShell 构建步骤](doc/windows-client.md#在-windows-本地构建)。
 
-1. 打开 `chrome://extensions`，开启「开发者模式」
-2. 点击「加载未打包的扩展程序」，选择 `floccus-unpacked`
-3. 修改代码后重新执行构建，再在扩展页点「重新加载」
+## 项目与许可
 
-> **不要同时启用商店版和未打包版**：两者会各自启动同步，抢同一个 WebDAV 文件。
-> 未打包版的扩展 ID 由路径决定，与商店版不同，存储是隔离的。
+这是面向 Chromium 浏览器的独立定制版，沿用 Floccus 的同步引擎，主要改动集中在中文界面、配置向导和分栏设置。上游更新需单独合入。感谢 [Floccus](https://github.com/floccusaddon/floccus) 的作者和贡献者。项目采用 [MPL-2.0](LICENSE.txt) 许可证。
 
-## 4. 服务端：自托管 WebDAV
-
-以下示例使用 Docker + rclone + nginx，所有域名、账号、密码均为占位符。
-
-### 4.1 目录与凭据
-
-```bash
-mkdir -p /opt/stacks/floccus-webdav/data/floccus
-cd /opt/stacks/floccus-webdav
-printf 'DAV_USER=floccus\nDAV_PASS=请替换为强随机密码\n' > .env
-chmod 600 .env
-```
-
-### 4.2 docker-compose.yml
-
-```yaml
-services:
-  floccus-webdav:
-    image: rclone/rclone:latest
-    container_name: floccus-webdav
-    restart: unless-stopped
-    mem_limit: 128m
-    memswap_limit: 128m
-    ports:
-      - "127.0.0.1:18085:8080"   # 只绑定本机，由 nginx 对外
-    volumes:
-      - ./data:/data
-    environment:
-      - DAV_USER=${DAV_USER}
-      - DAV_PASS=${DAV_PASS}
-    command: >
-      serve webdav /data
-      --addr=:8080
-      --user=${DAV_USER}
-      --pass=${DAV_PASS}
-      --dir-cache-time=10s
-```
-
-```bash
-docker compose up -d
-```
-
-### 4.3 nginx 反向代理
-
-在 HTTPS 站点内新增：
-
-```nginx
-location /floccus/ {
-    client_max_body_size 20m;
-    proxy_pass http://127.0.0.1:18085;   # 注意：结尾不要加斜杠
-    proxy_http_version 1.1;
-    proxy_set_header Host $host;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto $scheme;
-    proxy_request_buffering off;
-    proxy_buffering off;
-    proxy_read_timeout 60s;
-}
-```
-
-```bash
-nginx -t && nginx -s reload
-```
-
-对外地址形如：`https://你的域名/floccus/`（Basic Auth）。
-
-#### 为什么 `proxy_pass` 不能带尾斜杠
-
-`proxy_pass http://127.0.0.1:18085/;` 会剥掉 `/floccus/` 前缀：
-WebDAV 的 `MOVE` 请求中 `Destination` 仍指向 `/floccus/...`，但后端收到的是 `/...`，
-于是返回 **403**，Floccus 侧则显示 **E018「Couldn't authenticate」**。
-改成**不带尾斜杠**后，完整 URI 被保留，`MOVE` 返回 201，同步恢复正常。
-
-### 4.4 健康检查
-
-```bash
-# 期望 207 Multi-Status
-curl -sk -o /dev/null -w '%{http_code}\n' \
-  -u "floccus:你的密码" \
-  -X PROPFIND https://你的域名/floccus/ -H 'Depth: 0'
-
-docker ps --filter name=floccus-webdav
-docker logs floccus-webdav --tail 20
-grep -c '<bookmark ' /opt/stacks/floccus-webdav/data/floccus/bookmarks.xbel
-```
-
-## 5. 客户端：Floccus 配置
-
-1. 在浏览器扩展商店安装 Floccus（≥ 5.14，Manifest V3），或在开发者模式加载本仓库构建产物
-2. 打开弹窗 →「添加配置」
-3. 选择 **WebDAV 共享**
-4. 填写：
-   - 服务器地址：`https://你的域名/floccus/`
-   - 用户名 / 密码：与服务端 `.env` 一致
-   - 书签文件：`bookmarks.xbel`，类型 `XBEL`
-   - 本地文件夹：`书签栏`
-   - 同步策略：合并（推荐）
-   - 同步间隔：15 分钟；建议开启「启动时同步」
-5. 首次同步前先备份浏览器书签
-
-**第二台设备**：安装 Floccus → 同样的地址与凭据 → 本地目标「书签栏」即可。
-
-## 6. 备份与安全
-
-- Floccus 官方明确：**同步不是备份**。建议每日 cron 复制 `bookmarks.xbel` 并保留 N 天。
-- 凭据只放在服务端 `.env`（权限 600），不要提交进仓库。
-- WebDAV 仅监听 `127.0.0.1`，对外只走 HTTPS + Basic Auth。
-- 如需更强保护：改用 `--htpasswd` 文件、定期轮换密码，或在 Floccus 中启用端到端加密（密码短语丢失不可恢复，请先确认）。
-- 不建议同时开启浏览器自带的账号同步，否则书签可能重复。
-
-## 7. 常见问题
-
-| 现象 | 原因 / 处理 |
-| --- | --- |
-| Floccus 报 E018，服务端日志见 `MOVE 403` | nginx `proxy_pass` 带了尾斜杠，去掉即可 |
-| Floccus 报 E034「Remote bookmarks file is unreadable」 | 用脚本改写 XBEL 时丢了 DOCTYPE。请保留原文件格式做字符串插入，或直接由 Floccus 写入 |
-| 同步成功但书签重复 | 检查是否同时启用了两个 Floccus 实例，或浏览器自带同步 |
-| 扩展被重置 | 某些浏览器（如 ego lite 的「设置保护」）可能重置手动安装的扩展，重新加载并确认配置仍在 |
-
-## 8. 许可证
-
-本项目沿用上游 **MPL-2.0**，见 `LICENSE.txt`。上游版权归 Floccus 作者所有；
-本分支仅包含个人 UI 定制。
+[文档索引](doc/README.md) · [反馈问题](https://github.com/NootGanYu/ego-synchronization/issues) · 如果这款扩展对你有帮助，欢迎在 [GitHub](https://github.com/NootGanYu/ego-synchronization) 点个 Star。
