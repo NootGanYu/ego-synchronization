@@ -1,5 +1,8 @@
 import IntlMessageFormat from 'intl-messageformat'
 import DEFAULT_MESSAGES from '../../../_locales/en/messages.json'
+import CHINESE_MESSAGES from '../../../_locales/zh_CN/messages.json'
+
+declare const IS_BROWSER: boolean
 
 // hehe, ignore all the things...
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -30,13 +33,14 @@ export function isRtlLocale(locale?: string): boolean {
 
 export default class I18n {
   private locales: string[];
-  private locale = 'en'
+  private locale: string
   private messages: Messages | undefined;
   private defaultMessages: Messages;
-  constructor(locale: string) {
+  constructor(locale: string, messages: Messages = DEFAULT_MESSAGES) {
+    this.locale = locale
     this.locales = [locale]
     this.defaultMessages = DEFAULT_MESSAGES
-    this.messages = DEFAULT_MESSAGES
+    this.messages = messages
   }
 
   setLocales(locales:string[]):void {
@@ -117,4 +121,6 @@ export default class I18n {
   }
 }
 
-export const i18n = new I18n('en')
+// Bundle the same language in the popup and the service worker. The latter
+// can format a sync error before the popup has been opened.
+export const i18n = IS_BROWSER ? new I18n('zh-CN', CHINESE_MESSAGES) : new I18n('en')

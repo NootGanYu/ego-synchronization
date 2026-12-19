@@ -9,47 +9,66 @@
     </template>
     <div class="account-card__body">
       <div class="account-card__header">
-        <div class="account-card__main">
-          <div class="account-card__type">
-            {{ account.data.type }}
-          </div>
-          <div
-            class="account-card__title"
-            role="heading"
-            aria-level="2">
-            <v-icon
-              v-if="account.data.localRoot === 'tabs'"
-              color="primary"
-              small
-              aria-hidden="true">
-              mdi-tab
-            </v-icon>
-            <v-icon
-              v-else
-              color="primary"
-              small
-              aria-hidden="true">
-              mdi-folder
-            </v-icon>
-            {{ folderName }}
-          </div>
-          <div class="account-card__uri">
-            {{ uri }}
-          </div>
+        <div
+          v-if="account.data.localRoot === 'tabs'"
+          class="profile-tabs">
+          <v-icon
+            size="26"
+            color="primary"
+            aria-hidden="true">
+            mdi-tab-multiple
+          </v-icon>
         </div>
         <div
-          class="account-card__status"
-          :style="{ color: statusColor, background: statusBackground }">
-          <span
-            class="account-card__dot"
-            :class="{ pulsing: account.data.syncing }"
-            :style="{ background: statusColor }" />
-          <span>{{ statusLabel }}</span>
+          v-else
+          class="profile-folder"
+          aria-hidden="true">
+          <span />
         </div>
+        <div class="account-card__main">
+          <h2 :title="folderName">
+            {{ folderName }}
+          </h2>
+          <div
+            class="account-card__label"
+            :title="profileLabel">
+            {{ profileLabel }}
+          </div>
+        </div>
+        <span
+          class="account-card__status"
+          :class="'status--' + status"
+          role="status">
+          <v-icon
+            size="15"
+            :class="{ rotating: status === 'syncing' }"
+            aria-hidden="true">
+            {{ statusIcon }}
+          </v-icon>
+          {{ statusLabel }}
+        </span>
       </div>
 
       <div :class="['status-detail', 'status-detail--' + statusType]">
-        {{ statusDetail }}
+        <div class="status-summary">
+          <v-icon
+            v-if="showLastSync"
+            size="16"
+            aria-hidden="true">
+            mdi-clock-outline
+          </v-icon>
+          <span>{{ statusDetail }}</span>
+          <span
+            v-if="showLastSync"
+            class="profile-strategy">
+            <v-icon
+              size="16"
+              aria-hidden="true">
+              {{ strategyIcons[account.data.strategy] }}
+            </v-icon>
+            {{ strategyLabels[account.data.strategy] }}
+          </span>
+        </div>
         <div
           v-if="account.data.ignoredBookmarks"
           class="mt-1">
@@ -89,10 +108,7 @@
             x-small
             :color="statusType"
             class="ms-1 mt-1"
-            :to="{
-              name: routes.ACCOUNT_OPTIONS,
-              params: { accountId: account.id },
-            }"
+            :to="settingsRoute"
             target="_blank">
             {{ t('LabelAuthorize') }}
           </v-btn>
@@ -124,12 +140,11 @@
           text
           small
           class="account-card__option"
-          :to="{
-            name: routes.ACCOUNT_OPTIONS,
-            params: { accountId: account.id },
-          }"
-          target="_blank">
-          <v-icon small left aria-hidden="true">
+          :to="settingsRoute">
+          <v-icon
+            size="17"
+            left
+            aria-hidden="true">
             mdi-cog-outline
           </v-icon>
           {{ t('LabelOptions') }}
@@ -142,8 +157,10 @@
             :title="t('LabelSyncDownOnce')"
             :aria-label="t('LabelSyncDownOnce')"
             @click="onTriggerSyncDown">
-            <v-icon small aria-hidden="true">
-              mdi-arrow-down
+            <v-icon
+              size="19"
+              aria-hidden="true">
+              mdi-tray-arrow-down
             </v-icon>
           </v-btn>
           <v-btn
@@ -153,35 +170,41 @@
             :title="t('LabelSyncUpOnce')"
             :aria-label="t('LabelSyncUpOnce')"
             @click="onTriggerSyncUp">
-            <v-icon small aria-hidden="true">
-              mdi-arrow-up
+            <v-icon
+              size="19"
+              aria-hidden="true">
+              mdi-tray-arrow-up
             </v-icon>
           </v-btn>
           <v-btn
             v-if="!account.data.syncing"
-            rounded
-            small
+            height="36"
             color="primary"
             class="account-card__sync"
             :disabled="account.data.scheduled"
             :title="t('LabelSyncnow')"
             :aria-label="t('LabelSyncnow')"
             @click="onTriggerSync">
-            <v-icon small left aria-hidden="true">
+            <v-icon
+              size="18"
+              left
+              aria-hidden="true">
               mdi-sync
             </v-icon>
             {{ t('LabelSyncnow') }}
           </v-btn>
           <v-btn
             v-else
-            rounded
-            small
+            height="36"
             color="error"
             class="account-card__sync"
             :title="t('LabelCancelsync')"
             :aria-label="t('LabelCancelsync')"
             @click="onCancelSync">
-            <v-icon small left aria-hidden="true">
+            <v-icon
+              size="18"
+              left
+              aria-hidden="true">
               mdi-cancel
             </v-icon>
             {{ t('LabelCancelsync') }}
@@ -193,11 +216,10 @@
 </template>
 
 <script>
-import PathHelper from '../../lib/PathHelper'
+import { profileTitle, serviceName } from '../profileDisplay'
 import humanizeDuration from 'humanize-duration'
 import { actions } from '../store/definitions'
 import { routes } from '../router'
-import BrowserTree from '../../lib/browser/BrowserTree'
 import { needsAuthorization } from '../../lib/AccountAuthorization'
 
 export default {
@@ -210,32 +232,13 @@ export default {
   },
   data() {
     return {
-      rootPath: '',
-      statusColors: {
-        disabled: '#64748b',
-        ok: '#15803d',
-        error: '#b91c1c',
-        authorize: '#b45309',
-        syncing: '#2563eb',
-        scheduled: '#2563eb',
-        pending: '#b91c1c',
-      },
-      statusBackgrounds: {
-        disabled: '#f1f5f9',
-        ok: '#f0fdf4',
-        error: '#fef2f2',
-        authorize: '#fffbeb',
-        syncing: '#eff6ff',
-        scheduled: '#eff6ff',
-        pending: '#fef2f2',
-      },
       statusIcons: {
         disabled: 'mdi-sync-off',
-        ok: 'mdi-check',
+        ok: 'mdi-check-circle',
         error: 'mdi-sync-alert',
         authorize: 'mdi-login-variant',
         syncing: 'mdi-sync',
-        scheduled: 'mdi-timer-sync-outline',
+        scheduled: 'mdi-clock-outline',
         pending: 'mdi-alert-circle-outline',
       },
       statusLabels: {
@@ -250,33 +253,28 @@ export default {
       strategyIcons: {
         slave: 'mdi-arrow-down-bold',
         overwrite: 'mdi-arrow-up-bold',
-        default: 'mdi-merge',
+        default: 'mdi-swap-horizontal',
       },
       strategyLabels: {
         slave: this.t('LabelSyncDown'),
         overwrite: this.t('LabelSyncUp'),
         default: this.t('LabelSyncNormal'),
       },
-      strategyDescriptions: {
-        slave: this.t('DescriptionSyncDown'),
-        overwrite: this.t('DescriptionSyncUp'),
-        default: this.t('DescriptionSyncNormal'),
-      },
-      showDetails: false,
     }
   },
   computed: {
     folderName() {
-      const pathArray = PathHelper.pathToArray(
-        this.rootPath || this.t('LabelRootfolder')
-      )
-      return pathArray[pathArray.length - 1] || this.t('LabelUntitledfolder')
+      return profileTitle(this.account)
     },
-    localRoot() {
-      return this.account.data.localRoot
+    profileLabel() {
+      const name = serviceName(this.account.data.type)
+      const label = this.account.label || ''
+      return label.toLowerCase().includes(name.toLowerCase())
+        ? label
+        : [name, label].filter(Boolean).join(' · ')
     },
-    uri() {
-      return this.account.label
+    settingsRoute() {
+      return { name: routes.ACCOUNT_OPTIONS, params: { accountId: this.account.id } }
     },
     needsAuthorization() {
       return needsAuthorization(this.account.data)
@@ -309,12 +307,6 @@ export default {
     statusIcon() {
       return this.statusIcons[this.status]
     },
-    statusColor() {
-      return this.statusColors[this.status]
-    },
-    statusBackground() {
-      return this.statusBackgrounds[this.status]
-    },
     statusLabel() {
       return this.statusLabels[this.status]
     },
@@ -330,25 +322,26 @@ export default {
       }
       return 'info'
     },
+    showLastSync() {
+      return this.status === 'ok' || this.status === 'disabled'
+    },
+    lastSync() {
+      if (!this.account.data.lastSync) return this.t('StatusNeversynced')
+      const elapsed = Date.now() - this.account.data.lastSync
+      if (elapsed < 60000) return this.t('LabelJustSynced')
+      const duration = humanizeDuration(elapsed, {
+        largest: 1,
+        round: true,
+        language: 'zh_CN',
+      })
+      return this.t('StatusLastsynced', [duration])
+    },
     statusDetail() {
       if (this.needsAuthorization) {
         return this.t('DescriptionAuthorizationneeded')
       }
       if (this.account.data.error) {
-        return (
-          this.account.data.error +
-          ' | ' +
-          this.t('StatusLastsynced', [
-            humanizeDuration(Date.now() - this.account.data.lastSync, {
-              largest: 1,
-              round: true,
-              language: navigator.language.split('-')[0],
-              fallbacks: navigator.languages
-                .map((lang) => lang.split('-')[0])
-                .concat(['en']),
-            }),
-          ])
-        )
+        return this.account.data.error + ' · ' + this.lastSync
       }
       if (this.account.data.syncing) {
         return this.t('DescriptionSyncinprogress')
@@ -362,19 +355,7 @@ export default {
           ? this.t('DescriptionPendingInitialSync')
           : this.t('DescriptionPendingChanges', [String(pending.local), String(pending.server)])
       }
-      if (this.account.data.lastSync) {
-        return this.t('StatusLastsynced', [
-          humanizeDuration(Date.now() - this.account.data.lastSync, {
-            largest: 1,
-            round: true,
-            language: navigator.language.split('-')[0],
-            fallbacks: navigator.languages
-              .map((lang) => lang.split('-')[0])
-              .concat(['en']),
-          }),
-        ])
-      }
-      return this.t('StatusNeversynced')
+      return this.lastSync
     },
     legacyWarning() {
       if (
@@ -385,25 +366,8 @@ export default {
       }
       return null
     },
-    routes() {
-      return routes
-    },
-  },
-  watch: {
-    async localRoot(localRoot) {
-      this.rootPath = await BrowserTree.getPathFromLocalId(localRoot)
-    },
-  },
-  async created() {
-    this.rootPath = await BrowserTree.getPathFromLocalId(this.localRoot)
   },
   methods: {
-    onChangeStrategy() {
-      this.$store.dispatch(actions.STORE_ACCOUNT, {
-        id: this.account.id,
-        data: this.account.data,
-      })
-    },
     onTriggerSync() {
       this.$store.dispatch(actions.TRIGGER_SYNC, this.account.id)
     },
@@ -415,12 +379,6 @@ export default {
     },
     onCancelSync() {
       this.$store.dispatch(actions.CANCEL_SYNC, this.account.id)
-    },
-    onToggleEnabled() {
-      this.$store.dispatch(actions.STORE_ACCOUNT, {
-        id: this.account.id,
-        data: this.account.data,
-      })
     },
     onGetLogs() {
       this.$store.dispatch(actions.DOWNLOAD_LOGS)
@@ -436,142 +394,226 @@ export default {
 
 <style scoped>
 .account-card {
-  border: 1px solid #edf0f6 !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
   overflow: hidden;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.account-card:hover {
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07) !important;
-  border-color: #e3e9f2 !important;
+  border-radius: var(--card-radius) !important;
+  corner-shape: var(--corner);
+  box-shadow: var(--card-shadow) !important;
 }
 
 .account-card__body {
-  padding: 16px 18px 14px;
+  padding: 19px 18px 15px;
+}
+
+.account-card__header,
+.account-card__footer,
+.account-card__actions,
+.account-card__status,
+.status-summary,
+.profile-strategy {
+  display: flex;
+  align-items: center;
 }
 
 .account-card__header {
-  display: flex;
-  align-items: flex-start;
   gap: 12px;
 }
 
+.profile-tabs,
+.profile-folder {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background-color: #edf3ff;
+}
+
+.profile-folder {
+  position: relative;
+  background: linear-gradient(#87caff, #347ef6);
+  height: 34px;
+  margin-top: 4px;
+  border-radius: 6px 7px 8px 8px;
+  box-shadow: 0 4px 8px #215ae523;
+}
+
+.profile-folder::before,
+.profile-folder::after,
+.profile-folder span {
+  content: "";
+  position: absolute;
+}
+
+.profile-folder::before {
+  left: 0;
+  top: -4px;
+  width: 22px;
+  height: 10px;
+  background: #87caff;
+  border-radius: 6px 6px 0 0;
+}
+
+.profile-folder span {
+  inset: 4px 4px 0;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.profile-folder::after {
+  inset: 7px 0 0;
+  background: linear-gradient(155deg, #65b9ff, #0b73f1 90%);
+  border-radius: 5px 5px 8px 8px;
+  box-shadow: inset 0 1px 0 #ffffff45;
+}
+
+.profile-folder span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  width: 8px;
+  height: 13px;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+  z-index: 1;
+}
+
 .account-card__main {
-  flex: 1 1 auto;
+  flex: 1;
   min-width: 0;
 }
 
-.account-card__type {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #a3adbe;
-}
-
-.account-card__title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 4px;
-  font-size: 1.0625rem;
-  font-weight: 650;
-  color: #101828;
-  line-height: 1.35;
-}
-
-.account-card__uri {
-  margin-top: 3px;
-  font-size: 0.75rem;
-  color: #8b95a7;
+.account-card h2,
+.account-card__label {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.account-card h2 {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 25px;
+}
+
+.account-card__label {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .account-card__status {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 550;
+  background: #eaf1ff;
+  color: var(--brand);
 }
 
-.account-card__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex: 0 0 auto;
+.account-card__status .v-icon,
+.status-summary .v-icon {
+  color: inherit;
 }
 
-.pulsing {
-  animation: pulse 1.2s ease-in-out infinite;
+.status--ok {
+  background: #e6f8f1;
+  color: #087c58;
+}
+
+.status--disabled {
+  background: #eef1f6;
+  color: var(--muted);
+}
+
+.status--error,
+.status-detail--error {
+  background: #fff1f0;
+  color: #b42318;
+}
+
+.status--authorize,
+.status--pending,
+.status-detail--warning {
+  background: #fff6df;
+  color: #975308;
 }
 
 .status-detail {
-  margin-top: 12px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: #f6f8fc;
-  font-size: 0.75rem;
-  line-height: 1.55;
-  color: #5b6474;
+  line-height: 20px;
+  font-size: 13px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
 }
 
-.status-detail--error {
-  background: #fef2f2;
+.status-detail--info {
+  color: var(--muted);
 }
 
+.status-detail--error,
 .status-detail--warning {
-  background: #fffaeb;
+  padding: 10px 12px;
+  border-radius: 10px;
 }
 
-.status-detail--success {
-  background: #f2fbf5;
+.status-summary,
+.profile-strategy {
+  gap: 6px;
+}
+
+.profile-strategy {
+  white-space: nowrap;
+  margin-left: auto;
 }
 
 .account-card__footer {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
-.account-card__option {
-  color: #8b95a7 !important;
-  padding-inline: 8px !important;
-  font-weight: 500;
+#app .account-card__option {
+  font-size: 13px;
+  color: var(--muted);
+  margin-left: -8px;
 }
 
 .account-card__actions {
-  display: flex;
-  align-items: center;
-  gap: 2px;
+  gap: 5px;
 }
 
 .account-card__actions .v-btn--icon {
-  color: #8b95a7 !important;
+  width: 33px;
+  height: 33px;
 }
 
 .account-card__sync {
-  margin-inline-start: 6px;
-  padding-inline: 14px !important;
-  letter-spacing: 0;
+  margin-left: 7px;
 }
 
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
+@media (max-width: 359px) {
+  .account-card__body {
+    padding-inline: 12px;
   }
-  50% {
-    opacity: 0.35;
+
+  .account-card__actions {
+    gap: 0;
   }
+
+  .account-card__sync {
+    padding: 0 9px !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rotating {
+    animation: rotating 1.5s linear infinite;
+  }
+}
+
+@keyframes rotating {
+  to { transform: rotate(360deg); }
 }
 </style>

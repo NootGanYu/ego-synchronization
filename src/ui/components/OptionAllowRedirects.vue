@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="toggle-option">
     <div
       class="text-h6"
       role="heading"
@@ -9,7 +9,7 @@
     <div class="caption">
       {{ t('DescriptionAllowredirects') }}
     </div>
-    <v-checkbox
+    <v-switch
       :input-value="value"
       :true-value="true"
       :false-value="false"

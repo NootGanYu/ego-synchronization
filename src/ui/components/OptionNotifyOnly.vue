@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="toggle-option">
     <div
       class="text-h6"
       role="heading"
@@ -16,7 +16,14 @@
       dense
       class="mt-0 pt-0"
       @change="$emit('update:notifyOnly', $event)" />
-    <template v-if="notifyOnly">
+    <div
+      v-if="notifyOnly"
+      class="toggle-option">
+      <div
+        v-if="isBrowser"
+        class="text-h6">
+        {{ t('LabelNotifyonlynotifications') }}
+      </div>
       <div class="caption">
         {{ t('DescriptionNotifyonlynotifications') }}
       </div>
@@ -27,7 +34,7 @@
         dense
         class="mt-0 pt-0"
         @change="onToggleNotifications" />
-    </template>
+    </div>
   </div>
 </template>
 

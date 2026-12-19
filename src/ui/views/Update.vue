@@ -10,7 +10,7 @@
             href="https://floccus.org"
             class="d-flex align-center"><img
               src="/dist/icons/logo_128.png"
-              alt=""> Cross-browser bookmark syncing</a>
+              alt=""> {{ t('LabelSlugline') }}</a>
         </v-card-title>
         <v-card-title
           role="heading"

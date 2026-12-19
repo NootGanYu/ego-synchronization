@@ -1,326 +1,316 @@
 <template>
-  <div>
-    <v-navigation-drawer
-      v-if="$vuetify.breakpoint.mobile"
-      class="pa-5"
-      app
-      fixed>
-      <div class="overline">
-        {{ data.type }}
-      </div>
-      <div
-        class="headline"
-        role="heading"
-        aria-level="1">
-        {{ folderName || t('LabelUntitledfolder') }}
-      </div>
-      <v-list
-        dense
-        nav>
-        <v-list-item
-          link
-          @click="$vuetify.goTo('#server', {duration: 0.5})">
-          <v-list-item-icon>
-            <v-icon aria-hidden="true">
-              mdi-account-box
-            </v-icon>
-          </v-list-item-icon>
-          <v-list-item-content>
-            <v-list-item-title>{{ t('LabelOptionsServerDetails') }}</v-list-item-title>
-          </v-list-item-content>
-        </v-list-item>
-        <v-list-item
-          link
-          @click="$vuetify.goTo('#folder', {duration: 0.5})">
-          <v-list-item-icon>
-            <v-icon aria-hidden="true">
-              mdi-folder-outline
-            </v-icon>
-          </v-list-item-icon>
-          <v-list-item-content>
-            <v-list-item-title>{{ t('LabelOptionsFolderMapping') }}</v-list-item-title>
-          </v-list-item-content>
-        </v-list-item>
-        <v-list-item
-          link
-          @click="$vuetify.goTo('#sync', {duration: 0.5})">
-          <v-list-item-icon>
-            <v-icon aria-hidden="true">
-              mdi-sync-circle
-            </v-icon>
-          </v-list-item-icon>
-          <v-list-item-content>
-            <v-list-item-title>{{ t('LabelOptionsSyncBehavior') }}</v-list-item-title>
-          </v-list-item-content>
-        </v-list-item>
-        <v-list-item
-          link
-          @click="$vuetify.goTo('#danger', {duration: 0.5})">
-          <v-list-item-icon>
-            <v-icon aria-hidden="true">
-              mdi-alert-circle
-            </v-icon>
-          </v-list-item-icon>
-          <v-list-item-content>
-            <v-list-item-title>{{ t('LabelOptionsDangerous') }}</v-list-item-title>
-          </v-list-item-content>
-        </v-list-item>
-      </v-list>
-    </v-navigation-drawer>
-    <v-card
-      v-if="!deleted"
-      class="width mt-3"
-      :loading="loading">
-      <v-container :class="[!$vuetify.breakpoint.mobile && 'pa-5']">
-        <v-row>
-          <v-col :style="$vuetify.breakpoint.mobile? {display: 'none'} : {width: '250px', 'flex-grow': 0}">
-            <div
-              :style="{position: 'sticky', top: '20px'}">
-              <div class="overline">
-                {{ data.type }}
-              </div>
-              <div
-                class="headline"
-                role="heading"
-                aria-level="1">
-                {{ folderName || t('LabelUntitledfolder') }}
-              </div>
-              <v-list
-                dense
-                nav>
-                <v-list-item
-                  link
-                  @click="$vuetify.goTo('#server', {duration: 0.5})">
-                  <v-list-item-icon>
-                    <v-icon aria-hidden="true">
-                      mdi-account-box
-                    </v-icon>
-                  </v-list-item-icon>
-                  <v-list-item-content>
-                    <v-list-item-title>{{ t('LabelOptionsServerDetails') }}</v-list-item-title>
-                  </v-list-item-content>
-                </v-list-item>
-                <v-list-item
-                  link
-                  @click="$vuetify.goTo('#folder', {duration: 0.5})">
-                  <v-list-item-icon>
-                    <v-icon aria-hidden="true">
-                      mdi-folder-outline
-                    </v-icon>
-                  </v-list-item-icon>
-                  <v-list-item-content>
-                    <v-list-item-title>{{ t('LabelOptionsFolderMapping') }}</v-list-item-title>
-                  </v-list-item-content>
-                </v-list-item>
-                <v-list-item
-                  link
-                  @click="$vuetify.goTo('#sync', {duration: 0.5})">
-                  <v-list-item-icon>
-                    <v-icon aria-hidden="true">
-                      mdi-sync-circle
-                    </v-icon>
-                  </v-list-item-icon>
-                  <v-list-item-content>
-                    <v-list-item-title>{{ t('LabelOptionsSyncBehavior') }}</v-list-item-title>
-                  </v-list-item-content>
-                </v-list-item>
-                <v-list-item
-                  link
-                  @click="$vuetify.goTo('#danger', {duration: 0.5})">
-                  <v-list-item-icon>
-                    <v-icon aria-hidden="true">
-                      mdi-alert-circle
-                    </v-icon>
-                  </v-list-item-icon>
-                  <v-list-item-content>
-                    <v-list-item-title>{{ t('LabelOptionsDangerous') }}</v-list-item-title>
-                  </v-list-item-content>
-                </v-list-item>
-              </v-list>
-            </div>
-          </v-col>
-          <v-col>
-            <div class="d-flex flex-row-reverse">
-              <v-btn
-                class="primary"
-                @click="onSave">
-                {{ t('LabelSave') }}
-              </v-btn>
-              <v-icon
-                v-if="saved"
-                color="green"
-                aria-hidden="true">
-                mdi-check
-              </v-icon>
-            </div>
-            <v-form
-              v-if="!loading"
-              class="mt-3 mb-3">
-              <OptionsNextcloudFolders
-                v-if="data.type === 'nextcloud-folders' || data.type === 'nextcloud-bookmarks'"
-                v-bind.sync="data"
-                @reset="onReset"
-                @delete="onDelete" />
-              <OptionsLinkwarden
-                v-if="data.type === 'linkwarden'"
-                v-bind.sync="data"
-                @reset="onReset"
-                @delete="onDelete" />
-              <OptionsKarakeep
-                v-if="data.type === 'karakeep'"
-                v-bind.sync="data"
-                @reset="onReset"
-                @delete="onDelete" />
-              <OptionsWebdav
-                v-if="data.type === 'webdav'"
-                v-bind.sync="data"
-                @reset="onReset"
-                @delete="onDelete" />
-              <OptionsS3
-                v-if="data.type === 's3'"
-                v-bind.sync="data"
-                @reset="onReset"
-                @delete="onDelete" />
-              <OptionsGit
-                v-if="data.type === 'git'"
-                v-bind.sync="data"
-                @reset="onReset"
-                @delete="onDelete" />
-              <OptionsFake
-                v-if="data.type === 'fake'"
-                v-bind.sync="data"
-                @reset="onReset"
-                @delete="onDelete" />
-              <OptionsGoogleDrive
-                v-if="data.type === 'google-drive'"
-                v-bind.sync="data"
-                @reset="onReset"
-                @delete="onDelete" />
-              <OptionsDropbox
-                v-if="data.type === 'dropbox'"
-                v-bind.sync="data"
-                @reset="onReset"
-                @delete="onDelete" />
-            </v-form>
-            <div class="d-flex flex-row-reverse">
-              <v-btn
-                class="primary"
-                @click="onSave">
-                {{ t('LabelSave') }}
-              </v-btn>
-              <v-icon
-                v-if="saved"
-                color="green"
-                aria-hidden="true">
-                mdi-check
-              </v-icon>
-            </div>
-          </v-col>
-        </v-row>
-      </v-container>
-    </v-card>
-    <v-dialog
-      v-model="deleted"
-      :max-width="600"
-      persistent>
-      <v-card>
-        <v-card-title>{{ t('LabelAccountDeleted') }}</v-card-title>
-        <v-card-text>{{ t('DescriptionAccountDeleted') }}</v-card-text>
-      </v-card>
-    </v-dialog>
-    <v-navigation-drawer :style="{display: 'none'}" />
-  </div>
+  <section class="profile-settings">
+    <header class="settings-header">
+      <v-btn
+        icon
+        :aria-label="t('LabelBack')"
+        :disabled="saving"
+        @click="goBack">
+        <v-icon aria-hidden="true">
+          mdi-chevron-left
+        </v-icon>
+      </v-btn>
+      <h1>{{ t('LabelProfileSettings') }}</h1>
+      <span
+        v-if="account"
+        class="settings-profile"
+        :title="title">
+        {{ title }}
+      </span>
+      <v-spacer v-else />
+      <v-btn
+        v-if="draft && account"
+        color="primary"
+        height="34"
+        class="settings-save"
+        :class="{ 'is-saved': saved && !dirty }"
+        :loading="saving"
+        :disabled="saved && !dirty"
+        @click="onSave">
+        <v-icon
+          v-if="saved && !dirty"
+          left
+          small
+          aria-hidden="true">
+          mdi-check
+        </v-icon>
+        {{ saved && !dirty ? t('LabelSaved') : t('LabelSaveChanges') }}
+      </v-btn>
+    </header>
+
+    <div
+      v-if="discardPrompt"
+      class="settings-message"
+      role="alert">
+      <span>{{ t('LabelUnsaved') }}</span>
+      <v-btn
+        small
+        text
+        color="primary"
+        @click="discardPrompt = false">
+        {{ t('LabelKeepEditing') }}
+      </v-btn>
+      <v-btn
+        small
+        text
+        color="error"
+        @click="returnToOverview">
+        {{ t('LabelDiscardChanges') }}
+      </v-btn>
+    </div>
+    <div
+      v-if="error"
+      class="settings-message settings-error"
+      role="alert">
+      {{ error }}
+    </div>
+
+    <v-form
+      v-if="account && draft"
+      @submit.prevent="onSave">
+      <component
+        :is="optionsComponent"
+        v-bind.sync="draft"
+        :authorize-in-tab="authorizeInTab"
+        @open-login="openLogin"
+        @delete="onDelete"
+        @reset="onReset" />
+    </v-form>
+    <div
+      v-else
+      class="settings-message">
+      <v-progress-circular
+        v-if="loading"
+        color="primary"
+        indeterminate />
+      <template v-else>
+        {{ t('DescriptionAccountDeleted') }}
+      </template>
+    </div>
+    <v-snackbar
+      v-model="resetComplete"
+      :timeout="2000">
+      {{ t('LabelResetComplete') }}
+    </v-snackbar>
+  </section>
 </template>
 
 <script>
-import PathHelper from '../../lib/PathHelper'
-import BrowserTree from '../../lib/browser/BrowserTree'
+import browser from '../../lib/browser-api'
+import { isOAuthAccount } from '../../lib/AccountAuthorization'
+import { profileTitle, serviceName } from '../profileDisplay'
 import { actions } from '../store/definitions'
-import OptionsNextcloudFolders from '../components/OptionsNextcloudBookmarks'
+import OptionsNextcloudBookmarks from '../components/OptionsNextcloudBookmarks'
 import OptionsLinkwarden from '../components/OptionsLinkwarden'
 import OptionsKarakeep from '../components/OptionsKarakeep'
 import OptionsWebdav from '../components/OptionsWebdav'
-import OptionsS3 from '../components/OptionsS3.vue'
+import OptionsS3 from '../components/OptionsS3'
 import OptionsFake from '../components/OptionsFake'
 import OptionsGoogleDrive from '../components/OptionsGoogleDrive'
 import OptionsDropbox from '../components/OptionsDropbox'
-import OptionsGit from '../components/OptionsGit.vue'
+import OptionsGit from '../components/OptionsGit'
+
+const optionsByType = {
+  'nextcloud-folders': OptionsNextcloudBookmarks,
+  'nextcloud-bookmarks': OptionsNextcloudBookmarks,
+  linkwarden: OptionsLinkwarden,
+  karakeep: OptionsKarakeep,
+  webdav: OptionsWebdav,
+  s3: OptionsS3,
+  git: OptionsGit,
+  fake: OptionsFake,
+  'google-drive': OptionsGoogleDrive,
+  dropbox: OptionsDropbox,
+}
 
 export default {
   name: 'AccountOptions',
-  components: { OptionsGit, OptionsGoogleDrive, OptionsDropbox, OptionsFake, OptionsWebdav, OptionsS3, OptionsNextcloudFolders, OptionsLinkwarden, OptionsKarakeep },
   data() {
     return {
-      folderName: '',
-      data: {},
-      savedData: false,
-      deleted: false,
+      draft: null,
+      popup: false,
+      original: null,
+      saved: false,
+      saving: false,
+      discardPrompt: false,
+      resetComplete: false,
+      error: '',
     }
   },
   computed: {
     id() {
       return this.$route.params.accountId
     },
+    account() {
+      return this.$store.state.accounts[this.id]
+    },
     loading() {
-      return !this.$store.state.accounts[this.id] || !this.$store.state.accounts[this.id].data || !Object.keys(this.$store.state.accounts[this.id].data).length
+      return this.$store.state.loading.accounts
     },
-    localRoot() {
-      return this.data ? this.data.localRoot : null
+    title() {
+      return serviceName(this.account.data.type) + ' · ' + profileTitle(this.account)
     },
-    saved() {
-      return this.savedData === JSON.stringify(this.data)
+    authorizeInTab() {
+      return this.popup && (isOAuthAccount(this.draft) || this.draft.type === 'nextcloud-bookmarks')
     },
-    menuComponent() {
-      return this.$vuetify.breakpoint.mobile ? 'v-navigation-drawer' : 'div'
-    }
+    optionsComponent() {
+      return optionsByType[this.draft.type]
+    },
+    changes() {
+      if (!this.draft) return {}
+      return Object.fromEntries(Object.entries(this.draft).filter(
+        ([key, value]) => value !== this.original[key]
+      ))
+    },
+    dirty() {
+      return Object.keys(this.changes).length > 0
+    },
   },
   watch: {
-    localRoot() {
-      this.updateFolderName()
+    account: {
+      immediate: true,
+      handler(account) {
+        // Only initialize once. Background status updates must not replace edits.
+        if (account && !this.draft) {
+          this.original = account.data
+          this.draft = { ...account.data }
+        }
+      },
     },
-    loading() {
-      if (this.loading) return
-      this.data = this.$store.state.accounts[this.id].data
-    }
+    dirty() {
+      this.discardPrompt = false
+    },
   },
-  created() {
-    this.updateFolderName()
-    if (!this.loading) {
-      this.data = this.$store.state.accounts[this.id].data
-    }
+  async created() {
+    // A toolbar popup closes when an external login page gains focus.
+    this.popup = !(await browser.tabs.getCurrent())
   },
   methods: {
-    async onSave() {
-      await this.$store.dispatch(actions.STORE_ACCOUNT, {id: this.id, data: this.data})
-      this.savedData = JSON.stringify(this.data)
+    openLogin() {
+      if (this.dirty || this.saving) {
+        this.error = this.t('DescriptionSaveBeforeLogin')
+        return
+      }
+      browser.tabs.create({ url: window.location.href })
     },
-    async updateFolderName() {
-      const pathArray = PathHelper.pathToArray(decodeURIComponent(
-        await BrowserTree.getPathFromLocalId(this.localRoot)
-      ))
-      this.folderName = pathArray[pathArray.length - 1]
+    goBack() {
+      if (this.dirty && this.account) {
+        this.discardPrompt = true
+        return
+      }
+      this.returnToOverview()
+    },
+    returnToOverview() {
+      this.$router.replace({ name: 'OVERVIEW' })
+    },
+    async onSave() {
+      if (this.saving || (this.saved && !this.dirty)) return
+      this.saving = true
+      this.error = ''
+      this.discardPrompt = false
+      const snapshot = { ...this.draft }
+      try {
+        // Preserve sync status that arrived while the user was editing.
+        await this.$store.dispatch(actions.STORE_ACCOUNT, {
+          id: this.id,
+          data: { ...this.account.data, ...this.changes },
+        })
+        this.original = snapshot
+        this.saved = true
+        await this.$store.dispatch(actions.LOAD_ACCOUNTS)
+      } catch (e) {
+        this.error = this.t('DescriptionSaveError', [e.message])
+      } finally {
+        this.saving = false
+      }
     },
     async onDelete() {
       await this.$store.dispatch(actions.DELETE_ACCOUNT, this.id)
-      this.deleted = true
+      this.returnToOverview()
     },
     async onReset() {
       await this.$store.dispatch(actions.RESET_ACCOUNT, this.id)
-    }
-  }
+      this.resetComplete = true
+    },
+  },
 }
 </script>
 
-<style>
-    .width {
-        max-width: 850px;
-        margin: 0 auto;
-    }
-    .v-form .v-icon {
-      margin-inline-end: 10px;
-    }
+<style scoped>
+.profile-settings {
+  display: flex;
+  flex-direction: column;
+  height: 491px;
+}
 
-    .text-h6 {
-      margin-top: 20px;
-    }
+.profile-settings .v-form {
+  min-height: 0;
+  flex: 1;
+}
+
+@media (min-width: 601px) {
+  .profile-settings {
+    height: auto;
+  }
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 13px 8px;
+}
+
+.settings-header h1 {
+  font-size: 17px;
+  white-space: nowrap;
+  font-weight: 650;
+}
+
+.settings-profile {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#app .settings-save {
+  font-size: 13px;
+  min-width: 86px;
+  padding: 0 13px;
+}
+
+#app .settings-save.v-btn--disabled {
+  background: #e8edf7 !important;
+  color: var(--muted) !important;
+}
+
+#app .settings-save.is-saved {
+  background: #e6f8f1 !important;
+  color: #087c58 !important;
+}
+
+.settings-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 0 16px 12px;
+  padding: 10px;
+  border-radius: 10px;
+  color: var(--muted);
+  background: white;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.settings-error {
+  background: #fff1f0;
+  color: #b42318;
+  max-height: 90px;
+  overflow: auto;
+}
 </style>

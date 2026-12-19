@@ -91,8 +91,6 @@
 </template>
 
 <script>
-import browser from '../../lib/browser-api'
-
 export default {
   name: 'Donate',
   components: {},
@@ -102,43 +100,43 @@ export default {
       paymentOptions: [
         {
           href: 'https://www.paypal.com/donate/?hosted_button_id=R3SDCC7AFSYZU',
-          label: browser.i18n.getMessage('LabelPaypal'),
-          description: browser.i18n.getMessage('DescriptionPaypal')
+          label: this.t('LabelPaypal'),
+          description: this.t('DescriptionPaypal')
         },
         {
           href: 'https://opencollective.com/floccus',
-          label: browser.i18n.getMessage('LabelOpencollective'),
-          description: browser.i18n.getMessage('DescriptionOpencollective')
+          label: this.t('LabelOpencollective'),
+          description: this.t('DescriptionOpencollective')
         },
         {
           href: 'https://liberapay.com/marcelklehr/donate',
-          label: browser.i18n.getMessage('LabelLiberapay'),
-          description: browser.i18n.getMessage('DescriptionLiberapay')
+          label: this.t('LabelLiberapay'),
+          description: this.t('DescriptionLiberapay')
         },
         {
           href: 'https://github.com/sponsors/marcelklehr',
-          label: browser.i18n.getMessage('LabelGithubsponsors'),
-          description: browser.i18n.getMessage('DescriptionGithubsponsors')
+          label: this.t('LabelGithubsponsors'),
+          description: this.t('DescriptionGithubsponsors')
         },
         {
           href: 'https://www.patreon.com/marcelklehr',
-          label: browser.i18n.getMessage('LabelPatreon'),
-          description: browser.i18n.getMessage('DescriptionPatreon')
+          label: this.t('LabelPatreon'),
+          description: this.t('DescriptionPatreon')
         },
         {
           href: 'https://ko-fi.com/marcelklehr',
-          label: browser.i18n.getMessage('LabelKofi'),
-          description: browser.i18n.getMessage('DescriptionKofi')
+          label: this.t('LabelKofi'),
+          description: this.t('DescriptionKofi')
         },
         {
           dialog: 'wero',
-          label: browser.i18n.getMessage('LabelWero'),
-          description: browser.i18n.getMessage('DescriptionWero')
+          label: this.t('LabelWero'),
+          description: this.t('DescriptionWero')
         },
         {
           dialog: 'sepa',
-          label: browser.i18n.getMessage('LabelBankwire'),
-          description: browser.i18n.getMessage('DescriptionBankwire')
+          label: this.t('LabelBankwire'),
+          description: this.t('DescriptionBankwire')
         },
       ]
     }

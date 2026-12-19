@@ -7,6 +7,7 @@
       :error-messages="error"
       @input="$emit('update:username', $event)">
       <template
+        v-if="!hideLogin"
         slot="append-outer">
         <v-tooltip
           v-if="!isRunning"
@@ -45,6 +46,8 @@
     <v-text-field
       :type="showPassword ? 'text' : 'password'"
       :label="t('LabelPassword')"
+      :persistent-placeholder="isBrowser"
+      :placeholder="isBrowser && password ? t('LabelStoredPassword') : ''"
       @input="$emit('update:password', $event)">
       <template #append>
         <v-icon
@@ -67,6 +70,7 @@ import { actions } from '../store/definitions'
 export default {
   name: 'NextcloudLogin',
   props: {
+    hideLogin: Boolean,
     password: {
       type: String,
       required: true

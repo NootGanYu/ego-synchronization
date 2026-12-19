@@ -1,4 +1,6 @@
 import Account from '../../lib/Account'
+import { loginNextcloud } from '../../lib/browser/NextcloudLogin'
+import { i18n } from '../../lib/native/I18n'
 import browser from '../../lib/browser-api'
 import { mutations, actions } from './definitions'
 import Logger from '../../lib/Logger'
@@ -127,7 +129,7 @@ export const actionsDefinition = {
       }
     })
     if (res.status < 200 || res.status > 299) {
-      throw new Error('Could not connect to your webdav server at the specified URL. The server responded with HTTP status ' + res.status + ' to a PROPFIND request with Basic Auth on the URL you entered.')
+      throw new Error(i18n.getMessage('DescriptionWebdavConnectionError', [res.status]))
     }
     return true
   },
@@ -141,7 +143,7 @@ export const actionsDefinition = {
     await dispatch(actions.REQUEST_NETWORK_PERMISSIONS)
     let res = await fetch(`${rootUrl}/index.php/login/v2`, {method: 'POST', headers: {'User-Agent': 'Floccus bookmarks sync'}})
     if (res.status !== 200) {
-      throw new Error(browser.i18n.getMessage('LabelLoginFlowError'))
+      throw new Error(i18n.getMessage('LabelLoginFlowError'))
     }
     return true
   },
@@ -156,7 +158,7 @@ export const actionsDefinition = {
       }
     })
     if (res.status !== 200) {
-      throw new Error(browser.i18n.getMessage('LabelLinkwardenconnectionerror'))
+      throw new Error(i18n.getMessage('LabelLinkwardenconnectionerror'))
     }
     return true
   },
@@ -171,46 +173,17 @@ export const actionsDefinition = {
       }
     })
     if (res.status !== 200) {
-      throw new Error(browser.i18n.getMessage('LabelKarakeepconnectionerror'))
+      throw new Error(i18n.getMessage('LabelKarakeepconnectionerror'))
     }
     return true
   },
   async [actions.START_LOGIN_FLOW]({commit, dispatch, state}, rootUrl) {
     commit(mutations.SET_LOGIN_FLOW_STATE, true)
-    let res = await fetch(`${rootUrl}/index.php/login/v2`, {method: 'POST', headers: {'User-Agent': 'Floccus bookmarks sync'}})
-    if (res.status !== 200 || !state.loginFlow.isRunning) {
+    try {
+      return await loginNextcloud(rootUrl, () => state.loginFlow.isRunning)
+    } finally {
       commit(mutations.SET_LOGIN_FLOW_STATE, false)
-      throw new Error(browser.i18n.getMessage('LabelLoginFlowError'))
     }
-    let json = await res.json()
-    const endpoint = json.poll.endpoint
-    const token = json.poll.token
-    await browser.tabs.create({ url: json.login })
-    do {
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      try {
-        res = await fetch(endpoint, {
-          method: 'POST',
-          body: `token=${token}`,
-          headers: {'Content-type': 'application/x-www-form-urlencoded'},
-          redirect: 'manual'
-        })
-      } catch (e) {
-        commit(mutations.SET_LOGIN_FLOW_STATE, false)
-        throw e
-      }
-      try {
-        json = await res.json()
-      } catch (e) {
-        res = { status: 404 }
-      }
-    } while (res.status === 404 && state.loginFlow.isRunning)
-    commit(mutations.SET_LOGIN_FLOW_STATE, false)
-
-    if (res.status !== 200) {
-      throw new Error(browser.i18n.getMessage('LabelLoginFlowError'))
-    }
-    return {username: json.loginName, password: json.appPassword}
   },
   async [actions.STOP_LOGIN_FLOW]({commit}) {
     commit(mutations.SET_LOGIN_FLOW_STATE, false)

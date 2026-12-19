@@ -515,12 +515,6 @@ export default class BrowserController {
       return
     }
     await this.addNotificationListener()
-    if (!this.i18nLoaded) {
-      // Nothing else in the background is shown to the user in their language
-      i18n.setLocales(navigator.languages)
-      this.i18nLoaded = i18n.load()
-    }
-    await this.i18nLoaded
     const label = data.label || account.getLabel()
     const message = pendingChanges.initial
       ? i18n.getMessage('DescriptionPendingInitialSync')

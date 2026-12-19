@@ -24,7 +24,7 @@ export default {
   name: 'OptionDeleteAccount',
   methods: {
     onClick() {
-      if (window.confirm('Do you really want to remove this account?')) {
+      if (window.confirm(this.t('DescriptionConfirmRemove'))) {
         this.$emit('click')
       }
     }

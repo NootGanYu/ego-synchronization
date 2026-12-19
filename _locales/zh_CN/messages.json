@@ -3,10 +3,10 @@
     "message": "E001：要创建的文件夹不存在"
   },
   "Error002": {
-    "message": "E002：暂时没有需要更新的书签"
+    "message": "E002：找不到要更新的书签。"
   },
   "Error003": {
-    "message": "E003：要移出的文件夹不存在。这是一种异常。恭喜。"
+    "message": "E003：找不到原文件夹。"
   },
   "Error004": {
     "message": "E004: 要移入的文件夹不存在"
@@ -27,7 +27,7 @@
     "message": "E009：要移动的文件夹不存在"
   },
   "Error010": {
-    "message": "E010：找不到要订购的文件夹"
+    "message": "E010：找不到要排序的文件夹。"
   },
   "Error011": {
     "message": "E011：文件夹排序中的项不是实际的子项：{0}"
@@ -42,19 +42,19 @@
     "message": "E014：要删除文件夹的父文件夹不存在"
   },
   "Error015": {
-    "message": "E015：服务器的发生意外响应数据"
+    "message": "E015：服务器返回了意外的数据。"
   },
   "Error016": {
     "message": "E016：请求超时。请检查你的服务器设置"
   },
   "Error017": {
-    "message": "E017: 网络错误： 检查网络连接、账户详情和 TSL/SSL 设置。"
+    "message": "E017：网络错误。请检查网络连接、账号信息和 TLS/SSL 设置。"
   },
   "Error018": {
     "message": "E018：无法通过服务器进行身份验证。"
   },
   "Error019": {
-    "message": "E019: HTTP 状态{0}.{1} 请求失败：{2} 。检查服务器配置和日志。"
+    "message": "E019：{1} 请求失败（HTTP {0}）。{2} 请检查服务器配置和日志。"
   },
   "Error020": {
     "message": "E020: 无法解析服务器响应。"
@@ -81,7 +81,7 @@
     "message": "E027：同步进程中断"
   },
   "Error028": {
-    "message": "028：无法通过服务器进行身份验证。如果使用 2FA，请确保也授予对文件的访问权限。"
+    "message": "E028：服务器验证失败。如果开启了双重验证，请确认已授予文件访问权限。"
   },
   "Error029": {
     "message": "E029：故障安全：当前同步运行将删除服务器上{0}% 的链接。拒绝执行。如果想继续执行，请在配置文件设置中禁用此故障保护。如果这不是你造成的，你可以使用手动同步按钮用服务器上的状态覆盖该设备上的本地状态。如果您认为这是一个错误，请向开发人员提供这次运行的调试日志。"
@@ -111,7 +111,7 @@
     "message": "E037: 资源被锁定"
   },
   "Error038": {
-    "message": "E038: 找不到这个配置文件的本地文件夹。 请在配置文件设置中选择要同步的文件夹。"
+    "message": "E038：找不到本地文件夹，请在设置中重新选择同步目录。"
   },
   "Error039": {
     "message": "E039: 未能在服务器上更新下列书签: {0}"
@@ -177,13 +177,13 @@
     "message": "E061：S3 存储桶 `{0}` 不存在。请检查存储桶名称、端点 URL 和区域。"
   },
   "LabelWebdavurl": {
-    "message": "WebDAV URL"
+    "message": "WebDAV 服务器地址"
   },
   "DescriptionWebdavurl": {
     "message": "例如使用 NextCloud：https://your-domain.com/remote.php/webdav/"
   },
   "LabelNextcloudurl": {
-    "message": "Nextcloud URL"
+    "message": "Nextcloud 服务器地址"
   },
   "LabelUsername": {
     "message": "用户名"
@@ -192,43 +192,43 @@
     "message": "密码"
   },
   "LabelBookmarksfile": {
-    "message": "书签文件"
+    "message": "书签文件路径"
   },
   "DescriptionBookmarksfile": {
-    "message": "书签文件在服务器上的路径，相对于你的 WebDAV URL（路径中的所有文件必须已经存在）。如，personal_stuff/bookmarks.xbel"
+    "message": "相对于 WebDAV 地址填写，请确保父目录已存在。"
   },
- "DescriptionBookmarksfilegoogle": {
-   "message": "Google 云盘中的书签文件的文件名。不要输入完整文件路径，只输入文件名。请确保该文件名在你的云盘中是独有的。如，mybookmarks.xbel"
- },
- "DescriptionBookmarksfiledropbox": {
-   "message": "将存放在 Dropbox 中的书签文件的文件名。不要输入完整的文件路径，只输入文件名。确保该文件名在 Dropbox 中是唯一的。例如：mybookmarks.xbel"
- },
+  "DescriptionBookmarksfilegoogle": {
+    "message": "只需填写文件名，例如 bookmarks.xbel。请确保云端没有同名文件。"
+  },
+  "DescriptionBookmarksfiledropbox": {
+    "message": "只需填写文件名，例如 bookmarks.xbel。请确保 Dropbox 中没有同名文件。"
+  },
   "DescriptionBookmarksfilegit": {
-    "message": "相对于你的 Git 存储库根目录的书签文件路径 (路径中的所有文件夹必须都已存在)。如，personal_stuff/bookmarks.xbel"
+    "message": "相对于仓库根目录的路径，例如 personal/bookmarks.xbel。父目录须已存在。"
   },
   "LabelServerfolder": {
-    "message": "服务器目标"
+    "message": "服务器目录"
   },
   "DescriptionServerfolder": {
-    "message": "同步时，您在此浏览器中的书签将作为链接存储在服务器上的此路径下。请注意，此路径表示Nextcloud书签应用中的一个文件夹，而不是Nextcloud文件中的文件夹。留空此处可以将所有链接放在服务器上的最顶层文件夹中。"
+    "message": "填写 Nextcloud 书签应用中的目录，留空则使用根目录。"
   },
   "DescriptionServerfolderlinkwarden": {
-    "message": "同步时，此浏览器中的书签将被存储为该书签集下的链接，且只有该书签集下的链接会和此浏览器同步"
+    "message": "只同步所选的 Linkwarden 收藏集。"
   },
   "DescriptionServerfolderkarakeep": {
-    "message": "同步时，此浏览器中的书签将被存储为该书签集下的链接，且只有该书签集下的链接会和此浏览器同步"
+    "message": "只同步所选的 Karakeep 收藏集。"
   },
   "LabelLocaltarget": {
-    "message": "本地目标"
+    "message": "本地同步内容"
   },
   "DescriptionLocaltarget": {
-    "message": "请选择你是想同步浏览器书签还是浏览器标签。"
+    "message": "选择要在这台设备上同步的内容。"
   },
   "LabelLocalfolder": {
     "message": "书签文件夹"
   },
   "DescriptionLocalfolder": {
-    "message": "此书签文件夹中的书签将被存储为服务器上的链接，服务器上的链接将被存储为此浏览器中此书签文件夹中的书签。"
+    "message": "同步所选文件夹中的书签和子文件夹。"
   },
   "LabelRootfolder": {
     "message": "根目录"
@@ -240,55 +240,55 @@
     "message": "选择文件夹"
   },
   "LabelOptions": {
-    "message": "选项"
+    "message": "设置"
   },
   "LabelSyncnow": {
-    "message": "同步"
+    "message": "立即同步"
   },
   "LabelCancelsync": {
     "message": "取消同步"
   },
   "LabelSyncall": {
-    "message": "同步所有配置"
+    "message": "全部同步"
   },
   "LabelAutosync": {
-    "message": "基于更改的同步"
+    "message": "本地更改时同步"
   },
   "StatusLastsynced": {
-    "message": "上次同步: {0} 之前"
+    "message": "上次同步于 {0}前"
   },
   "StatusNeversynced": {
-    "message": "从未同步过"
+    "message": "尚未同步"
   },
   "StatusAllgood": {
-    "message": "完美"
+    "message": "同步正常"
   },
   "StatusDisabled": {
-    "message": "禁用"
+    "message": "自动同步已关"
   },
   "StatusError": {
-    "message": "错误"
+    "message": "同步出错"
   },
   "StatusSyncing": {
     "message": "同步中"
   },
   "StatusScheduled": {
-    "message": "已安排时间"
+    "message": "等待同步"
   },
   "StatusAuthorizationneeded": {
     "message": "需要登录"
   },
   "DescriptionAuthorizationneeded": {
-    "message": "此配置文件还未连接到你的账户，在连接到账户前无法同步。打开配置文件选项来登录。"
+    "message": "请先登录并授权此配置访问云端账号。"
   },
   "LabelAuthorize": {
     "message": "登录"
   },
   "DescriptionImportauthorizationneeded": {
-    "message": "成功导入了配置文件。登录无法在设备间传输，因此通过 Google Drive 或 Dropbox 的配置文件同步需要你再次登录才能进行同步。"
+    "message": "配置已导入，请重新登录 Google 云端硬盘或 Dropbox。"
   },
   "DescriptionImportsyncfolderneeded": {
-    "message": "成功导入了配置文件。无法跨设备识别书签文件夹，因此请选择你希望这个配置文件同步的本地文件夹。"
+    "message": "配置已导入，请为此设备选择本地同步文件夹。"
   },
   "LabelReset": {
     "message": "重置"
@@ -306,16 +306,16 @@
     "message": "删除配置"
   },
   "DescriptionRemoveaccount": {
-    "message": "删除这个配置（这不会删除您的书签）"
+    "message": "仅移除本机配置，保留本地和云端书签。"
   },
   "LabelSyncfromscratch": {
-    "message": "从头开始触发同步"
+    "message": "重置同步缓存"
   },
   "LabelResetCache": {
     "message": "重置缓存"
   },
   "DescriptionResetcache": {
-    "message": "单击此按钮来重置缓存，确保下次同步运行不会删除任何数据只是将服务器和本地书签合并在一起"
+    "message": "清除本地同步记录，下次同步将重新比对本地和云端书签。"
   },
   "LabelParallelsync": {
     "message": "加速同步速度"
@@ -327,16 +327,16 @@
     "message": "同步策略"
   },
   "DescriptionStrategy": {
-    "message": "此选项确定如何将服务器上的书签树与此浏览器中的书签树同步。如果两个树都兼容，您将希望保留对它们的更改，但有时您可能希望将本地版本强制到服务器上，反之亦然。"
+    "message": "单向同步会覆盖目标端的更改。"
   },
   "LabelStrategydefault": {
-    "message": "始终将本地更改与其他浏览器的更改合并（推荐）"
+    "message": "双向合并（推荐）"
   },
   "LabelStrategyslave": {
-    "message": "始终撤消本地更改并从其他浏览器下载更改"
+    "message": "仅从云端下载，覆盖本地"
   },
   "LabelStrategyoverwrite": {
-    "message": "始终上传本地更改并撤销来自其他浏览器的更改"
+    "message": "仅向云端上传，覆盖云端"
   },
   "LabelSave": {
     "message": "保存"
@@ -363,7 +363,7 @@
     "message": "Nextcloud 书签"
   },
   "DescriptionAdapternextcloudfolders": {
-    "message": "用开源的 Nextcloud Bookmarks 应用同步你的书签（一个开源的协作平台，你可以选择自托管，也可以选择从服务商那里获得实例的账户）。Nextcloud Bookmark 只能同步 http、ftp 和 javascript 书签。请确保你从 Nexecloud 内的 Nextcloud 应用商店安装了 Bookmarks 应用。此选项无法使用端到端加密。"
+    "message": "通过 Nextcloud 同步书签。请先在 Nextcloud 应用商店安装 Bookmarks。支持 HTTP、FTP 和 JavaScript 书签，不支持端到端加密。"
   },
   "LabelAdapternextcloud": {
     "message": "Nextcloud 书签（旧版）"
@@ -372,13 +372,13 @@
     "message": "兼容旧选项的 Bookmarks 应用的最低版本为 v0.11 。它会使用包含文件路径的标签模拟文件夹。新配置不建议使用旧选项。"
   },
   "LabelAdapterwebdav": {
-    "message": "WebDAV 分享"
+    "message": "WebDAV 共享"
   },
   "DescriptionAdapterwedavexamples": {
     "message": "例如：Koofr、pCloud、IceDrive、kDrive、MagentaCLOUD、Disroot、Mailbox.org、Synology NAS、GMX、WEB.DE"
   },
   "DescriptionAdapterwebdav": {
-    "message": "将书签存储在所提供 WebDAV 分享中的一个文件内来同步书签。此选项没有伴随的 web 用户界面，但任何兼容 WebDAV 的服务器都可，不管是自托管的还是托管的。它可以同步 http、ftp、数据、文件和 javascript 书签。使用此选项时你可以选择使用端到端加密。"
+    "message": "通过自建或托管的 WebDAV 服务器同步书签文件，可开启端到端加密。"
   },
   "LabelAddaccount": {
     "message": "添加配置"
@@ -387,7 +387,7 @@
     "message": "在标签页中打开"
   },
   "LabelDebuglogs": {
-    "message": "Debug日志"
+    "message": "调试日志"
   },
   "LabelFunddevelopment": {
     "message": "💸 资助开发"
@@ -420,14 +420,13 @@
     "message": "同步间隔"
   },
   "DescriptionSyncinterval": {
-    "message": "两次同步之间的时间跨度，以分钟为单位。默认为15分钟。"
+    "message": "默认每 15 分钟同步一次。"
   },
   "LabelChooseadapter": {
-    "message": "要如何同步？"
+    "message": "选择同步服务"
   },
   "LabelOptionsscreen": {
-    "message": "{0} 选项",
-    "description": "Title of the options screen. The placeholder holds the profile type."
+    "message": "{0} 设置"
   },
   "LabelPaypal": {
     "message": "Paypal"
@@ -465,6 +464,28 @@
   "DescriptionKofi": {
     "message": "通过 Ko-fi 进行定期或一次性捐款来支持本项目"
   },
+  "LabelWero": {
+    "message": "Wero"
+  },
+  "DescriptionWero": {
+    "message": "通过 Wero 进行一次性捐赠来支持本项目"
+  },
+  "DescriptionWeroQrcode": {
+    "message": "可以用 Wero 应用扫描此二维码来捐赠。"
+  },
+  "DescriptionWeroSearch": {
+    "message": "或者在 Wero 应用中搜索 {0} 来寻找我的个人页面并以这种方式进行捐赠",
+    "description": "The placeholder holds the email address of the Wero profile."
+  },
+  "LabelBankwire": {
+    "message": "银行电汇"
+  },
+  "DescriptionBankwire": {
+    "message": "通过银行电汇进行一次性或定期捐赠来支持本项目"
+  },
+  "LabelAccountholder": {
+    "message": "账户持有者"
+  },
   "LegacyAdapterDeprecation": {
     "message": "这个老式的配置类型已被废弃，将在不久后被删除。请切换到你的 nextcloud 同步方式。新方式改善了性能和精确度。"
   },
@@ -478,34 +499,34 @@
     "message": "阅读发行说明"
   },
   "LabelOptionsServerDetails": {
-    "message": "服务器详细信息"
+    "message": "服务器"
   },
   "LabelOptionsFolderMapping": {
-    "message": "文件夹映射"
+    "message": "同步目录"
   },
   "LabelOptionsSyncBehavior": {
-    "message": "同步行为"
+    "message": "同步方式"
   },
   "LabelOptionsDangerous": {
-    "message": "危险行为"
+    "message": "高级设置"
   },
   "LabelAccountDeleted": {
-    "message": "删除了配置"
+    "message": "配置已删除"
   },
   "DescriptionAccountDeleted": {
-    "message": "此配置已被删除"
+    "message": "找不到这项同步配置，可能已被删除。"
   },
   "LabelNoAccount": {
-    "message": "尚无配置"
+    "message": "开始同步书签"
   },
   "DescriptionNoAccount": {
-    "message": "添加新配置，或者从文件导入配置，接着你可以开始同步。"
+    "message": "添加同步配置，或从其他设备导入已有配置。"
   },
   "LabelLoginFlowStart": {
-    "message": "以 Nextcloud login flow 登录"
+    "message": "登录 Nextcloud"
   },
   "LabelLoginFlowStop": {
-    "message": "中止 Nextcloud login flow"
+    "message": "取消登录"
   },
   "LabelLoginFlowError": {
     "message": "Nextcloud 登录失败。"
@@ -517,19 +538,19 @@
     "message": "导入"
   },
   "LabelNestedSync": {
-    "message": "嵌套的配置"
+    "message": "嵌套文件夹"
   },
   "DescriptionNestedSync": {
-    "message": "你可以嵌套配置，以便主文件夹属于配置 A，而子文件夹属于配置 A 和 配置B。你想允许其他配置也同步此配置的文件夹吗？"
+    "message": "其他配置同步上级目录时，是否包含此文件夹？"
   },
   "LabelNestedSyncNo": {
-    "message": "否，在其他配置中忽略此配置的文件夹"
+    "message": "跳过此文件夹"
   },
   "LabelNestedSyncYes": {
-    "message": "是，将此配置的文件夹包括在其他配置中"
+    "message": "包含此文件夹"
   },
   "LabelImportExport": {
-    "message": "导入/导出配置"
+    "message": "导入与导出"
   },
   "LabelExport": {
     "message": "导出配置"
@@ -538,10 +559,10 @@
     "message": "导入配置"
   },
   "DescriptionExport": {
-    "message": "请在下面选择想要导出到文件的配置，以便你可以轻松地在不同设备或浏览器中重新创建相同的配置。"
+    "message": "选择要保存在配置文件中的项目，以便在其他设备上使用。"
   },
   "DescriptionImport": {
-    "message": "在此处导入一个带有已导出配置的文件在不同设备或浏览器中重新创建导出的配置文件。请确保导入后再次设置正确的同步文件夹"
+    "message": "选择之前导出的 JSON 文件。导入后，请确认本机的同步文件夹。"
   },
   "LabelFolderNotFound": {
     "message": "文件夹未找到"
@@ -550,31 +571,37 @@
     "message": "浏览器标签页"
   },
   "DescriptionSyncTabs": {
-    "message": "储存在服务器上的链接将作为浏览器标签页在你的浏览器中打开，现有的已打开的浏览器标签作为链接存储在你的服务器上。请注意，如果服务器上存储的链接数很多，你的浏览器可能不堪重负，因为所有这些链接在下次运行同步时都将作为标签页在浏览器中打开。"
+    "message": "将打开的标签页同步到云端。同步时，云端链接会全部在本机打开，请注意标签页数量。"
+  },
+  "LabelIgnorePinnedTabs": {
+    "message": "忽略固定标签页"
+  },
+  "DescriptionIgnorePinnedTabs": {
+    "message": "保留本地固定标签页，停止同步它们。此前已同步的固定标签页会从云端移除，其他设备上的副本也会关闭。"
   },
   "LabelTabs": {
-    "message": "选项卡"
+    "message": "浏览器标签页"
   },
   "LabelSyncDown": {
-    "message": "拉取"
+    "message": "单向下载"
   },
   "DescriptionSyncDown": {
     "message": "从其他浏览器下载更改并覆盖本地更改"
   },
   "LabelSyncUp": {
-    "message": "推送"
+    "message": "单向上传"
   },
   "DescriptionSyncUp": {
     "message": "上传本地更改并覆盖来自其他浏览器的更改"
   },
   "LabelSyncDownOnce": {
-    "message": "拉取一次"
+    "message": "下载一次，用云端覆盖本地"
   },
   "LabelSyncUpOnce": {
-    "message": "推送一次"
+    "message": "上传一次，用本地覆盖云端"
   },
   "LabelSyncNormal": {
-    "message": "合并"
+    "message": "双向合并"
   },
   "DescriptionSyncNormal": {
     "message": "将本地更改与来自其他浏览器的更改合并"
@@ -583,28 +610,28 @@
     "message": "确保授予 floccus 许可权，使其不仅可以使用书签应用程序，还可以使用 Nextcloud 文件应用程序。"
   },
   "DescriptionExtension": {
-    "message": "跨浏览器和设备私下同步您的书签"
+    "message": "在不同浏览器和设备之间同步书签和标签页。"
   },
   "LabelFailsafe": {
-    "message": "安全保护"
+    "message": "批量变更保护"
   },
   "DescriptionFailsafe": {
-    "message": "配置错误或软件故障有时可能导致未预料的数据删除或数据重复，前者致使数据损失，后者则难以处理。为了防止这些情况发生，本应用一次不会删除超过 20% 的书签，也不会一次就使书签数增加逾 20% ，除非你在此处禁用这个错误防护。"
+    "message": "单次增删书签过多时暂停同步，避免误删或重复添加。"
   },
   "LabelFailsafeon": {
-    "message": "已启用。应用不会再不首先询问你的情况下一次性删除或添加超过 20% 的书签（推荐）"
+    "message": "开启保护（推荐）"
   },
   "LabelFailsafeoff": {
-    "message": "已停用。应用将在不和你确认的情况下一次性添加或删除超过 20% 的书签"
+    "message": "关闭保护"
   },
   "StatusFailsafeoff": {
-    "message": "安全保护已停用。你有意外的数据丢失或重复的风险。建议在配置文件设置种启用安全保护。"
+    "message": "批量变更保护已关闭，书签可能被误删或重复添加。"
   },
   "LabelAdaptergoogledrive": {
-    "message": "Google Drive"
+    "message": "Google 云端硬盘"
   },
   "DescriptionAdaptergoogledrive": {
-    "message": "通过储存在你的 Google 云盘中的 (可选加密的) 文件同步书签。它可以同步 http、ftp、数据、文件和 javascript 书签。使用此选项时，你可以选择使用端到端加密。"
+    "message": "把书签文件保存在 Google 云端硬盘，可开启端到端加密。支持 HTTP、FTP、data、file 和 JavaScript 书签。"
   },
   "LabelLogingoogle": {
     "message": "使用 Google 登录"
@@ -619,31 +646,31 @@
     "message": "Dropbox"
   },
   "DescriptionAdapterdropbox": {
-    "message": "通过存储在 Dropbox 中的文件（可选择加密）同步书签。它可以同步 http、ftp、数据、文件和 javascript 书签。使用此选项时，您可以选择使用端到端加密。"
+    "message": "把书签文件保存在 Dropbox，可开启端到端加密。支持 HTTP、FTP、data、file 和 JavaScript 书签。"
   },
   "LabelAdapters3": {
     "message": "S3 存储桶"
   },
   "DescriptionAdapters3": {
-    "message": "通过将书签存储在 S3 存储桶中的文件中来同步书签。该功能支持 Amazon S3 以及兼容 S3 的存储服务，无论是在本地托管还是云端。它可同步 http、ftp、data、file 和 javascript 类型的书签。使用此选项时，您可以选择启用端到端加密。"
+    "message": "把书签文件保存在 Amazon S3 或兼容的存储桶中，可开启端到端加密。支持 HTTP、FTP、data、file 和 JavaScript 书签。"
   },
   "DescriptionAdapters3examples": {
     "message": "例如：Amazon S3、Cloudflare R2、Backblaze B2、Wasabi、Hetzner 对象存储、MinIO、Garage"
   },
   "LabelS3endpoint": {
-    "message": "S3 端点 URL"
+    "message": "S3 服务地址"
   },
   "DescriptionS3endpoint": {
     "message": "您的 S3 服务的 URL（不包含存储桶名称），例如https://s3.eu-central-1.amazonaws.com 或https://ACCOUNT_ID.r2.cloudflarestorage.com"
   },
   "LabelS3region": {
-    "message": "地区"
+    "message": "区域"
   },
   "DescriptionS3region": {
     "message": "您的存储桶所在的区域，例如 eu-central-1。对于 Cloudflare R2，请使用“auto”；如果您的服务提供商不使用区域，请使用 us-east-1。"
   },
   "LabelS3bucket": {
-    "message": "桶"
+    "message": "存储桶"
   },
   "LabelS3pathstyle": {
     "message": "使用路径风格的 URL"
@@ -658,7 +685,7 @@
     "message": "密钥"
   },
   "DescriptionBookmarksfiles3": {
-    "message": "您存储桶中书签文件的密钥，例如 personal_stuff/bookmarks.xbel"
+    "message": "填写存储桶内的对象路径，例如 personal/bookmarks.xbel。"
   },
   "LabelLogindropbox": {
     "message": "使用 Dropbox 登录"
@@ -670,22 +697,22 @@
     "message": "您已连接 Dropbox 账户，可将书签同步文件存储在 Dropbox 中。"
   },
   "LabelPassphrase": {
-    "message": "密码"
+    "message": "文件加密密码"
   },
   "DescriptionPassphrase": {
-    "message": "设置用于加密书签文件的密码短语，如果未设置密码短语，则不会运行加密。"
+    "message": "用于端到端加密。留空则不加密书签文件。"
   },
   "LabelClientcert": {
     "message": "发送客户端凭据"
   },
   "DescriptionClientcert": {
-    "message": "如果你的服务器需要客户端证书或 cookies 进行身份认证，请开启此选项。这可能导致意料之外的副作用，因 floccus 会和你的常规浏览器会话共享cookies。"
+    "message": "需要证书时开启，将共享浏览器 Cookie。"
   },
   "LabelAllowredirects": {
-    "message": "允许在服务器 URL 中重定向"
+    "message": "允许服务器重定向"
   },
   "DescriptionAllowredirects": {
-    "message": "如果您在同步过程中遇到重定向错误，而您认为这是不应该的，请启用这个选项。"
+    "message": "仅在确认服务器需要重定向时开启。"
   },
   "LabelSearch": {
     "message": "搜索书签"
@@ -718,19 +745,19 @@
     "message": "编辑文件夹"
   },
   "LabelSlugline": {
-    "message": "私人书签同步"
+    "message": "书签同步"
   },
   "LabelDownloadlogs": {
-    "message": "下载日志"
+    "message": "调试日志"
   },
   "LabelDownloadfulllogs": {
-    "message": "完整日志"
+    "message": "下载完整日志"
   },
   "LabelDownloadanonymizedlogs": {
-    "message": "编辑后日志"
+    "message": "下载匿名日志"
   },
   "DescriptionDownloadlogs": {
-    "message": "Floccus 将其所有操作记录在一个日志文件中，您可以自行检查该文件或将其发送给开发人员以进行调试。 在经过编辑的日志中，文件夹和书签名称以及 URL 都使用加密哈希函数进行了不可逆的编码。 发送编辑后的日志时，请再次检查以确保下载的文件中是否存在匿名化过程可能未处理的敏感数据。"
+    "message": "匿名日志会隐藏书签名称和网址。分享前，请检查是否还包含敏感信息。"
   },
   "ErrorFolderloopselected": {
     "message": "无法将文件夹移动到自身中"
@@ -747,10 +774,10 @@
   "LabelMobilesettings": {
     "message": "移动设置"
   },
-  "LabelContinuefloccus":{
+  "LabelContinuefloccus": {
     "message": "继续到 floccus"
   },
-  "LabelAbout":{
+  "LabelAbout": {
     "message": "关于"
   },
   "LabelCurrentversion": {
@@ -764,6 +791,12 @@
   },
   "DescriptionContributors": {
     "message": "这些人帮助 floccus 成为可能"
+  },
+  "LabelTranslators": {
+    "message": "译者"
+  },
+  "DescriptionTranslators": {
+    "message": "这些人在 Transifex 上将 floccus 翻译为他们的语言"
   },
   "LabelSortcustom": {
     "message": "自定义"
@@ -799,40 +832,40 @@
     "message": "连接"
   },
   "LabelServersetup": {
-    "message": "要同步到哪个服务器？"
+    "message": "连接服务器"
   },
   "LabelGoogledrivesetup": {
-    "message": "登录 Google Drive"
+    "message": "登录 Google 云端硬盘"
   },
   "LabelDropboxsetup": {
     "message": "登录 Dropbox"
   },
   "LabelSyncfoldersetup": {
-    "message": "要同步哪些文件夹？"
+    "message": "选择同步内容"
   },
   "LabelSyncbehaviorsetup": {
-    "message": "希望同步如何工作？"
+    "message": "设置同步方式"
   },
   "LabelAccountcreated": {
-    "message": "创建了配置"
+    "message": "配置已创建"
   },
   "DescriptionAccountcreated": {
-    "message": "还有一件事：同步不是备份。确保定期备份你的书签。\n\n另外，不支持将 floccus 与浏览器内置的书签同步结合使用，这样做的结果会造成书签重复。"
+    "message": "请定期备份书签。为避免出现重复书签，请勿同时使用浏览器自带的书签同步。"
   },
   "DescriptionNonhttps": {
-    "message": "您输入了一个使用不安全协议的服务器。 建议仅使用支持 HTTPS 的服务器。"
+    "message": "此连接未使用 HTTPS，建议改用 HTTPS 地址。"
   },
   "LabelFiletype": {
     "message": "文件格式"
   },
   "DescriptionFiletype": {
-    "message": "您可以选择要在云中存储书签的文件格式。"
+    "message": "选择云端书签文件的保存格式。"
   },
   "LabelFiletypehtml": {
-    "message": "HTML，一种广泛支持的开放格式（实验性）"
+    "message": "HTML（实验性）"
   },
   "LabelFiletypexbel": {
-    "message": "XBEL，一种简单、开放的格式"
+    "message": "XBEL（推荐）"
   },
   "LabelImportbookmarks": {
     "message": "导入书签"
@@ -843,7 +876,7 @@
   "LabelExportBookmarks": {
     "message": "导出书签"
   },
-  "DescriptionExportBookmarks" : {
+  "DescriptionExportBookmarks": {
     "message": "你可以将此配置文件内所有书签导出为兼容所有主流浏览器的 HTML 文件"
   },
   "LabelShareitem": {
@@ -853,34 +886,34 @@
     "message": "成功导入了配置"
   },
   "DescriptionSyncinprogress": {
-    "message": "同步中"
+    "message": "正在同步数据…"
   },
   "DescriptionSyncscheduled": {
-    "message": "这个配置文件将很快同步。我们正在等待您的其他设备或此设备上的其他配置文件完成同步。"
+    "message": "其他设备或配置完成同步后，将自动继续。"
   },
   "LabelAdaptergit": {
-    "message": "HTTPS 连接的 Git"
+    "message": "Git 仓库"
   },
   "DescriptionAdaptergit": {
-    "message": "Git 选项通过将书签存储在所提供的 Git 仓库中的一个文件内来进行书签同步。此选项没有伴随的 web 用户界面，但你可以通过任意 Git 托管服务器，比如 GitHub、Gitlab、Gitea 等使用它。它可以同步 http、ftp、数据、文件和 javascript 书签。使用此选项时，你无法使用端到端加密。"
+    "message": "通过 Git 仓库中的文件同步书签，支持 GitHub、GitLab 和 Gitea 等服务。支持 HTTP、FTP、data、file 和 JavaScript 书签，不支持端到端加密。"
   },
   "LabelGiturl": {
-    "message": "使用 HTTP 的存储库 URL"
+    "message": "Git 仓库地址（HTTPS）"
   },
   "LabelGitbranch": {
     "message": "Git 分支"
   },
   "LabelAccountlabel": {
-    "message": "配置文件标签"
+    "message": "配置名称"
   },
   "DescriptionAccountlabel": {
-    "message": "给这个配置一个名称以便你可以更轻松地识别它"
+    "message": "用于区分不同的同步配置。"
   },
   "LabelClickcount": {
-    "message": "计算点击数"
+    "message": "记录书签点击次数"
   },
   "DescriptionClickcount": {
-    "message": "发送哪些书签你访问得最多的统计数据到你的 Nextcloud 服务器，这样你可以按点击次数对书签排序。"
+    "message": "将访问统计发给 Nextcloud，用于按点击次数排序。"
   },
   "DescriptionGoogleplayreview": {
     "message": "在 Google Play 上评价"
@@ -924,26 +957,29 @@
   "DescriptionReportproblem": {
     "message": "如果你想直接就具体问题联系开发者，可以访问："
   },
-  "LabelAdapterKarakeep":  {
+  "LabelAdapterKarakeep": {
     "message": "Karakeep"
   },
-  "DescriptionAdapterKarakeep":  {
-    "message": "用开源的自托管应用 Karakeep 同步你的书签。它只能同步 http 书签。此选项无法使用端到端加密且不支持跨同步保留书签顺序。"
+  "DescriptionAdapterKarakeep": {
+    "message": "通过自托管的 Karakeep 同步 HTTP 书签。不保留书签顺序，不支持端到端加密。"
   },
-  "LabelApiKey":  {
+  "LabelApiKey": {
     "message": "API 密钥"
   },
-  "LabelKarakeepurl":  {
+  "DescriptionApiKeyKarakeep": {
+    "message": "请为书签和列表授予读写权限，其他权限可设为无。"
+  },
+  "LabelKarakeepurl": {
     "message": "Karakeep 服务器 URL"
   },
   "LabelKarakeepconnectionerror": {
     "message": "连接 Karakeep 服务器失败"
   },
-  "LabelAdapterlinkwarden":  {
+  "LabelAdapterlinkwarden": {
     "message": "Linkwarden"
   },
-  "DescriptionAdapterlinkwarden":  {
-    "message": "使用开源的 Linkwarden 应用同步您的书签，该应用既可以部署在您自己的服务器上，也可以通过 cloud.linkwarden.app 托管在云端。它仅支持同步 http、ftp 和 javascript 书签。 此选项无法使用端到端加密。它会保留您在 Linkwarden 2.17 或更高版本中的书签排序，其中文件夹始终位于书签之上。"
+  "DescriptionAdapterlinkwarden": {
+    "message": "通过自建或托管的 Linkwarden 同步 HTTP、FTP 和 JavaScript 书签。2.17 及以上版本可保留排序，文件夹排在书签之前。不支持端到端加密。"
   },
   "LabelSyncOrderLinkwarden": {
     "message": "同步书签的顺序"
@@ -951,10 +987,10 @@
   "DescriptionSyncOrderLinkwarden": {
     "message": "需要 Linkwarden 2.17 或更高版本。由于 Linkwarden 无法在链接之间插入收藏集，因此文件夹始终位于书签上方，且按 Linkwarden 侧边栏的顺序排列。 若要为现有配置文件启用此功能，请先在关闭该功能的情况下同步一次，然后开启该功能，并在下次同步时使用“向上推一次”操作。否则，Linkwarden 的排序（最新项在前）将覆盖您本地书签的排序。此操作仅需在首次启用该功能的设备上进行。"
   },
-  "LabelLinkwardenurl":  {
+  "LabelLinkwardenurl": {
     "message": "Linkwarden 服务器 URL"
   },
-  "LabelAccesstoken":  {
+  "LabelAccesstoken": {
     "message": "访问令牌"
   },
   "LabelLinkwardenconnectionerror": {
@@ -970,13 +1006,16 @@
     "message": "你真要强制同步吗？同时和两台设备同步可能会有预想不到的后果，包括数据损坏。在确认前，请确保此刻没有其他设备正在同步。"
   },
   "DescriptionAutosync": {
-    "message": "打开基于更改的同步保证每次你在本地进行更改时运行同步。"
+    "message": "本地内容变化后自动同步。"
   },
   "LabelOpeninnewtab": {
-    "message": "在新标签中打开此视图"
+    "message": "在新标签页中打开"
   },
-  "LabelFaq":{
-    "message": "查看常见问题解答"
+  "LabelStarOnGitHub": {
+    "message": "在新标签页打开 GitHub 仓库，给项目点个 Star"
+  },
+  "LabelFaq": {
+    "message": "常见问题"
   },
   "StatusSyncingfailed": {
     "message": "同步失败了"
@@ -994,13 +1033,13 @@
     "message": "同步配置文件 {0} 失败了"
   },
   "LabelSyncintervalenabled": {
-    "message": "基于时间的同步"
+    "message": "定时同步"
   },
   "DescriptionSyncintervalenabled": {
-    "message": "打开基于时间的同步会每隔几分钟定期运行同步"
+    "message": "按设定的时间间隔自动同步。"
   },
   "LabelPredefinedwebdavurls": {
-    "message": "预定义服务器 URL"
+    "message": "常用 WebDAV 服务"
   },
   "DescriptionPredefinedwebdavurls": {
     "message": "选择服务"
@@ -1030,7 +1069,7 @@
     "message": "搜索标签为 {0} 的书签"
   },
   "LabelHome": {
-    "message": "Home"
+    "message": "首页"
   },
   "LabelSortby": {
     "message": "排序依据"
@@ -1045,30 +1084,111 @@
     "message": "启动时同步"
   },
   "DescriptionSynconstartup": {
-    "message": "如启用，将在启动时同步这个配置文件。如果希望在启动时同步你的文件夹，但不想等待下一次定时同步，这会有用。"
+    "message": "打开浏览器时自动同步。"
   },
   "LabelNotifyonly": {
-    "message": "仅在有变更时通知我"
+    "message": "仅提醒，不自动同步"
   },
   "DescriptionNotifyonly": {
-    "message": "如果启用此功能，上述触发条件（本地更改、启动、定时）只会检查是否有内容需要同步，而不会立即进行同步。此时，配置文件会显示有多少更改正在等待处理，floccus 图标上会出现红色徽章，您可以自行决定何时进行同步。"
+    "message": "自动检查变更并显示待同步数量，由你手动发起同步。"
   },
   "LabelNotifyonlynotifications": {
-    "message": "显示一条通知"
+    "message": "系统通知"
   },
   "DescriptionNotifyonlynotifications": {
-    "message": "如果启用此功能，当该配置文件有待同步的更改时，系统会通过通知提醒您。您的浏览器会请求您授予显示通知的权限。"
+    "message": "有待同步内容时发送通知，需要浏览器通知权限。"
   },
   "StatusNeedssync": {
-    "message": "需要同步"
+    "message": "待同步"
   },
   "DescriptionPendingChanges": {
-    "message": "待同步的更改：从服务器下载{0} ，将{1} 上传至服务器"
+    "message": "待下载 {0} 项，待上传 {1} 项"
   },
   "DescriptionPendingInitialSync": {
-    "message": "该个人资料尚未同步。请先同步，然后开始。"
+    "message": "请先手动同步一次。"
   },
   "NotificationPendingChangesTitle": {
     "message": "{0} 需要同步"
+  },
+  "DescriptionIgnoredBookmarks": {
+    "message": "上次同步跳过了 {0} 个不支持的网址，详情见调试日志。"
+  },
+  "LabelProfileSettings": {
+    "message": "同步设置"
+  },
+  "LabelTabConnection": {
+    "message": "连接"
+  },
+  "LabelTabContent": {
+    "message": "内容"
+  },
+  "LabelTabSync": {
+    "message": "同步"
+  },
+  "LabelTabAdvanced": {
+    "message": "高级"
+  },
+  "LabelTabManage": {
+    "message": "管理"
+  },
+  "LabelSaved": {
+    "message": "已保存"
+  },
+  "LabelUnsaved": {
+    "message": "有未保存的更改"
+  },
+  "LabelSaveChanges": {
+    "message": "保存更改"
+  },
+  "LabelDiscardChanges": {
+    "message": "放弃更改"
+  },
+  "LabelKeepEditing": {
+    "message": "继续编辑"
+  },
+  "LabelResetComplete": {
+    "message": "缓存已重置"
+  },
+  "LabelReturnOverview": {
+    "message": "返回首页"
+  },
+  "LabelCustomServer": {
+    "message": "自定义服务器地址"
+  },
+  "LabelStoredPassword": {
+    "message": "已保存，如需修改请重新输入"
+  },
+  "LabelJustSynced": {
+    "message": "刚刚同步"
+  },
+  "DescriptionConfirmRemove": {
+    "message": "确定删除这个同步配置吗？本地和云端书签都会保留。"
+  },
+  "DescriptionWebdavConnectionError": {
+    "message": "无法连接 WebDAV（HTTP {0}）。请检查服务器地址、用户名和密码。"
+  },
+  "DescriptionSaveError": {
+    "message": "保存失败。{0}"
+  },
+  "DescriptionUnlockError": {
+    "message": "解锁失败，请检查密码。"
+  },
+  "LabelLoginInTab": {
+    "message": "在新标签页登录"
+  },
+  "DescriptionSaveBeforeLogin": {
+    "message": "请先保存更改，再打开登录页面。"
+  },
+  "LabelStepService": {
+    "message": "服务"
+  },
+  "LabelStepName": {
+    "message": "名称"
+  },
+  "DescriptionWaitingForLogin": {
+    "message": "请在服务商页面完成登录。授权后即可回到扩展继续配置。"
+  },
+  "DescriptionLoginFailed": {
+    "message": "登录未完成，请重试。"
   }
 }

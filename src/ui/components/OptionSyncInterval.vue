@@ -1,5 +1,20 @@
 <template>
-  <div>
+  <label
+    v-if="isBrowser"
+    class="sync-interval">
+    <span>{{ t('LabelSyncinterval') }}</span>
+    <select
+      v-model.number="syncIntervalStep"
+      :aria-label="t('LabelSyncinterval')">
+      <option
+        v-for="(minutes, i) in syncIntervalSteps"
+        :key="minutes"
+        :value="i">
+        {{ humanizeDuration(minutes * 60000) }}
+      </option>
+    </select>
+  </label>
+  <div v-else>
     <div
       class="text-h6"
       role="heading"
@@ -64,6 +79,9 @@ export default {
   },
   methods: {
     humanizeDuration(duration) {
+      if (this.isBrowser) {
+        return humanizeDuration(duration, { language: 'zh_CN' })
+      }
       return humanizeDuration(duration, {
         language: 'shortEn',
         largest: 2,
@@ -86,5 +104,23 @@ export default {
 </script>
 
 <style scoped>
+.sync-interval {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 10px;
+  color: var(--ink);
+  font-size: 14px;
+}
 
+.sync-interval select {
+  appearance: auto;
+  color: var(--brand);
+  background-color: #f0f5ff;
+  font: inherit;
+  font-weight: 550;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
 </style>

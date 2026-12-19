@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="inline-options">
     <div
       class="text-h6"
       role="heading"

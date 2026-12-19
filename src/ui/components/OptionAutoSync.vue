@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="toggle-option">
     <div
       class="text-h6"
       role="heading"

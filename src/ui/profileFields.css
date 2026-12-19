@@ -1,0 +1,208 @@
+/* Shared by the browser setup wizard and profile settings. */
+#app .profile-fields .text-h6 {
+  color: var(--ink);
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0 !important;
+}
+
+.profile-fields .caption {
+  margin-top: 3px;
+}
+
+.profile-fields .v-text-field {
+  margin: 0;
+  padding: 28px 0 8px;
+}
+
+.profile-fields .v-text-field .v-input__slot {
+  padding: 0 12px;
+  min-height: 41px;
+  background-color: #f6f8fc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  corner-shape: var(--corner);
+  margin: 0 0 4px;
+}
+
+.profile-fields .v-text-field.v-input--is-focused .v-input__slot {
+  border-color: #5284f8;
+  box-shadow: 0 0 0 3px #ecf2ff;
+  background: white;
+}
+
+.profile-fields .v-text-field.error--text .v-input__slot {
+  border-color: #dc2626;
+}
+
+.profile-fields .v-text-field .v-input__slot::before,
+.profile-fields .v-text-field .v-input__slot::after {
+  display: none;
+}
+
+.profile-fields .v-text-field .v-text-field__slot {
+  overflow: visible;
+}
+
+.profile-fields .v-text-field .v-label {
+  top: -29px;
+  left: -12px !important;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 550;
+  transform: none;
+}
+
+.profile-fields .v-text-field input {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.profile-fields .v-text-field .v-input__append-inner {
+  align-self: center;
+  margin: 0;
+}
+
+.profile-fields .v-text-field .v-icon {
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.profile-fields .v-text-field__details {
+  margin: 0;
+  padding: 0 2px;
+  min-height: 0;
+}
+
+.profile-fields .v-text-field__details .v-messages,
+.profile-fields .v-input--selection-controls .v-messages {
+  min-height: 0;
+}
+
+.profile-fields .v-messages__message {
+  line-height: 1.55;
+}
+
+.profile-fields .v-input--selection-controls {
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.profile-fields .v-input--selection-controls .v-label {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.profile-fields .v-input--radio-group .v-radio {
+  margin-bottom: 3px !important;
+}
+
+.profile-fields .v-input--radio-group .v-input__slot {
+  margin-bottom: 0;
+}
+
+.profile-fields .v-radio .v-icon {
+  font-size: 20px;
+}
+
+/* Keep Vuetify's 20px thumb travel and the full switch hit area. */
+#app .profile-fields .v-input--switch .v-input--selection-controls__input {
+  width: 44px;
+  border-radius: 99px;
+}
+
+#app .profile-fields .v-input--switch__track {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #d9dde5;
+  opacity: 1;
+}
+
+#app .profile-fields .v-input--is-dirty .v-input--switch__track {
+  background: #2cbd66;
+}
+
+#app .profile-fields .v-input--switch__thumb {
+  top: 2px;
+  margin-inline-start: 2px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  box-shadow: 0 1px 4px #171e2e38;
+}
+
+#app .profile-fields .v-input--switch .v-input--selection-controls__input:has(input:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.profile-fields .toggle-option {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #edf0f5;
+  margin-bottom: 3px;
+}
+
+.profile-fields .toggle-option:first-child {
+  padding-top: 0;
+}
+
+.profile-fields .toggle-option > .caption {
+  grid-column: 1;
+}
+
+.profile-fields .toggle-option > .v-input {
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  margin: 0;
+}
+
+.profile-fields .toggle-option > .v-input .v-input__slot,
+.profile-fields .toggle-option .v-input--selection-controls__input {
+  margin: 0;
+}
+
+.profile-fields .toggle-option .v-label {
+  display: none;
+}
+
+.profile-fields .toggle-option > .toggle-option {
+  grid-column: 1 / -1;
+  padding-bottom: 0;
+  border: none;
+}
+
+.profile-fields .sync-target .caption {
+  margin-bottom: 5px !important;
+}
+
+.profile-fields .sync-target .v-text-field {
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.profile-fields .sync-target .v-text-field .v-input__slot {
+  min-height: 34px;
+  margin: 0;
+}
+
+.profile-fields .sync-target .v-text-field__slot {
+  margin-top: 0;
+}
+
+.profile-fields .sync-target input {
+  color: var(--brand);
+  cursor: pointer;
+}
+
+.profile-fields .inline-options .v-input--radio-group__input {
+  flex-flow: row wrap;
+  gap: 4px 18px;
+}

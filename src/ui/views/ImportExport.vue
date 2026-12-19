@@ -1,86 +1,70 @@
 <template>
-  <v-container>
-    <v-card
-      class="options">
-      <v-container class="pa-5">
-        <v-card-title
-          role="heading"
-          aria-level="1">
-          {{ t("LabelExport") }}
-        </v-card-title>
-        <v-card-text>
-          <p>{{ t("DescriptionExport") }}</p>
-          <div
-            v-for="(account, i) in accounts"
-            :key="i">
-            <v-row>
-              <v-col class="flex-grow-0">
-                <v-checkbox
-                  v-model="selected[i]"
-                  :aria-label="getFolderName(account.fullPath)" />
-              </v-col>
-              <v-col>
-                <div class="text-h6">
-                  <v-icon
-                    color="primary"
-                    aria-hidden="true">
-                    {{ account.data.localRoot === 'tabs'? 'mdi-tab' : 'mdi-folder' }}
-                  </v-icon> {{ getFolderName(account.fullPath) }}
-                </div>
-                <div class="caption">
-                  <span class="text-uppercase">{{ account.data.type }}</span>: {{ account.label }}
-                </div>
-              </v-col>
-            </v-row>
+  <div class="transfer-page">
+    <section class="transfer-section">
+      <h2>{{ t('LabelExport') }}</h2>
+      <p>{{ t('DescriptionExport') }}</p>
+      <v-checkbox
+        v-for="(account, id) in accounts"
+        :key="id"
+        v-model="selected[id]"
+        class="transfer-account"
+        :aria-label="profileTitle(account)"
+        hide-details>
+        <template #label>
+          <div>
+            <strong>{{ profileTitle(account) }}</strong>
+            <div class="caption">
+              {{ serviceName(account.data.type) }} · {{ account.label }}
+            </div>
           </div>
-          <v-btn
-            block
-            :disabled="!Object.values(selected).some(Boolean)"
-            @click="onTriggerExport">
-            <v-icon aria-hidden="true">
-              mdi-export
-            </v-icon>{{ t('LabelExport') }}
-          </v-btn>
-        </v-card-text>
-      </v-container>
-    </v-card>
-    <v-card
-      class="options mt-3 mb-9">
-      <v-container class="pa-5">
-        <v-card-title
-          role="heading"
-          aria-level="2">
-          {{ t("LabelImport") }}
-        </v-card-title>
-        <v-card-text>
-          <p>{{ t("DescriptionImport") }}</p>
-          <input
-            ref="filePicker"
-            type="file"
-            class="d-none"
-            accept="application/json"
-            @change="onFileSelect">
-          <v-btn
-            block
-            @click="onTriggerFilePicker">
-            <v-icon aria-hidden="true">
-              mdi-import
-            </v-icon>{{ t('LabelImport') }}
-          </v-btn>
-        </v-card-text>
-      </v-container>
-    </v-card>
-  </v-container>
+        </template>
+      </v-checkbox>
+      <v-btn
+        block
+        color="primary"
+        :disabled="!Object.values(selected).some(Boolean)"
+        @click="onTriggerExport">
+        <v-icon
+          left
+          small
+          aria-hidden="true">
+          mdi-tray-arrow-down
+        </v-icon>
+        {{ t('LabelExport') }}
+      </v-btn>
+    </section>
+    <section class="transfer-section">
+      <h2>{{ t('LabelImport') }}</h2>
+      <p>{{ t('DescriptionImport') }}</p>
+      <input
+        ref="filePicker"
+        type="file"
+        class="d-none"
+        accept="application/json"
+        @change="onFileSelect">
+      <v-btn
+        block
+        outlined
+        color="primary"
+        @click="onTriggerFilePicker">
+        <v-icon
+          left
+          small
+          aria-hidden="true">
+          mdi-tray-arrow-up
+        </v-icon>
+        {{ t('LabelImport') }}
+      </v-btn>
+    </section>
+  </div>
 </template>
 
 <script>
-import PathHelper from '../../lib/PathHelper'
-import Vue from 'vue'
+import { profileTitle, serviceName } from '../profileDisplay'
 import { needsAuthorization } from '../../lib/AccountAuthorization'
 
 export default {
   name: 'ImportExport',
-  components: {},
   data() {
     return {
       selected: {}
@@ -96,18 +80,14 @@ export default {
       if (!old || !Object.keys(old).length) {
         // first time this is set
         for (const id of Object.keys(this.accounts)) {
-          Vue.set(this.selected, id, true)
+          this.$set(this.selected, id, true)
         }
       }
     }
   },
   methods: {
-    getFolderName(rootPath) {
-      const pathArray = PathHelper.pathToArray(
-        rootPath || this.t('LabelRootfolder')
-      )
-      return pathArray[pathArray.length - 1] || this.t('LabelUntitledfolder')
-    },
+    profileTitle,
+    serviceName,
     async onTriggerExport() {
       try {
         const ids = Object.keys(this.selected).filter(id => Boolean(this.selected[id]))
@@ -179,8 +159,42 @@ export default {
 </script>
 
 <style scoped>
-    .options {
-        max-width: 600px;
-        margin: 0 auto;
-    }
+.transfer-page {
+  display: grid;
+  padding: 16px;
+  gap: 14px;
+}
+
+.transfer-section {
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+h2 {
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.transfer-account {
+  margin: 0;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.transfer-account strong {
+  font-size: 14px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.transfer-section .v-btn {
+  margin-top: 10px;
+}
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div :class="{ 'encryption-option': !editing }">
     <div
       class="text-h6"
       role="heading"
@@ -9,7 +9,7 @@
     <div class="caption">
       {{ t('DescriptionPassphrase') }}
     </div>
-    <template v-if="!editing">
+    <div v-if="!editing">
       <template v-if="value">
         <v-btn @click="editing = true">
           <v-icon>mdi-pencil-lock</v-icon>{{ t('LabelChange') }}
@@ -23,7 +23,7 @@
           <v-icon>mdi-lock-plus</v-icon>{{ t('LabelAdd') }}
         </v-btn>
       </template>
-    </template>
+    </div>
     <template v-else>
       <v-text-field
         class="mt-2"

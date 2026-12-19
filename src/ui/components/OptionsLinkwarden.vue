@@ -1,267 +1,101 @@
 <template>
-  <v-container>
-    <div>
+  <OptionsLayout
+    v-bind="$props"
+    v-on="$listeners">
+    <template #server>
       <v-text-field
-        append-icon="mdi-label"
-        class="mt-2 mb-4"
-        :value="label"
-        :label="t('LabelAccountlabel')"
-        :hint="t('DescriptionAccountlabel')"
-        :persistent-hint="true"
-        @input="$emit('update:label', $event)" />
-    </div>
-    <v-card class="mb-4">
-      <v-card-text
-        id="server"
-        class="text-h5"
-        role="heading"
-        aria-level="2">
-        <v-icon aria-hidden="true">
-          mdi-account-box
-        </v-icon>
-        {{ t('LabelOptionsServerDetails') }}
-      </v-card-text>
-      <v-card-text>
-        <v-text-field
-          :value="url"
-          :rules="[validateUrl]"
-          :label="t('LabelLinkwardenurl')"
-          @input="$emit('update:url', $event)" />
-        <v-text-field
-          :value="username"
-          :label="t('LabelUsername')"
-          @input="$emit('update:username', $event)" />
-        <v-text-field
-          :label="t('LabelAccesstoken')"
-          :type="showPassword ? 'text' : 'password'"
-          @input="$emit('update:password', $event)">
-          <template #append>
-            <v-icon
-              role="button"
-              tabindex="0"
-              :aria-label="
-                showPassword ? t('LabelHidepassword') : t('LabelShowpassword')
-              "
-              @click="showPassword = !showPassword"
-              @keydown.enter="showPassword = !showPassword"
-              @keydown.space.prevent="showPassword = !showPassword">
-              {{ showPassword ? 'mdi-eye' : 'mdi-eye-off' }}
-            </v-icon>
-          </template>
-        </v-text-field>
-      </v-card-text>
-    </v-card>
-
-    <v-card
-      v-if="isBrowser"
-      class="mb-4">
-      <v-card-title
-        id="folder"
-        class="text-h5"
-        role="heading"
-        aria-level="2">
-        <v-icon aria-hidden="true">
-          mdi-folder-outline
-        </v-icon>
-        {{ t('LabelOptionsFolderMapping') }}
-      </v-card-title>
-      <v-card-text>
-        <div
-          class="text-h6"
-          role="heading"
-          aria-level="3">
-          {{ t('LabelServerfolder') }}
-        </div>
-        <div class="caption">
-          {{ t('DescriptionServerfolderlinkwarden') }}
-        </div>
-        <v-text-field
-          v-model="serverFolder"
-          :label="t('LabelServerfolder')"
-          @input="$emit('update:serverFolder', $event)" />
-        <OptionSyncFolder
-          :value="localRoot"
-          :ignore-pinned-tabs="ignorePinnedTabs"
-          @input="$emit('update:localRoot', $event)"
-          @update:ignorePinnedTabs="$emit('update:ignorePinnedTabs', $event)" />
-      </v-card-text>
-    </v-card>
-
-    <v-card
-      v-if="!isBrowser"
-      class="mb-4">
-      <v-card-title
-        id="mobile"
-        class="text-h5"
-        role="heading"
-        aria-level="2">
-        <v-icon aria-hidden="true">
-          mdi-cellphone-settings
-        </v-icon>
-        {{ t('LabelMobilesettings') }}
-      </v-card-title>
-      <v-card-text>
-        <OptionAllowNetwork
-          :value="allowNetwork"
-          @input="$emit('update:allowNetwork', $event)" />
-        <OptionExportBookmarks />
-      </v-card-text>
-    </v-card>
-
-    <v-card class="mb-4">
-      <v-card-title
-        id="sync"
-        class="text-h5"
-        role="heading"
-        aria-level="2">
-        <v-icon aria-hidden="true">
-          mdi-sync-circle
-        </v-icon>
-        {{ t('LabelOptionsSyncBehavior') }}
-      </v-card-title>
-      <v-card-text>
-        <OptionAutoSync
-          :value="enabled"
-          @input="$emit('update:enabled', $event)" />
-        <OptionSyncOnStartup
-          :value="syncOnStartupEnabled"
-          @input="$emit('update:syncOnStartupEnabled', $event)" />
-        <template v-if="isBrowser">
-          <OptionSyncIntervalEnabled
-            :value="syncIntervalEnabled"
-            @input="$emit('update:syncIntervalEnabled', $event)" />
-          <OptionSyncInterval
-            v-if="syncIntervalEnabled"
-            :value="syncInterval"
-            @input="$emit('update:syncInterval', $event)" />
-          <OptionNotifyOnly
-            :notify-only="notifyOnly"
-            :notifications-enabled="notificationsEnabled"
-            @update:notifyOnly="$emit('update:notifyOnly', $event)"
-            @update:notificationsEnabled="$emit('update:notificationsEnabled', $event)" />
+        :value="url"
+        :rules="[validateUrl]"
+        :label="t('LabelLinkwardenurl')"
+        @input="$emit('update:url', $event)" />
+      <v-text-field
+        :value="username"
+        :label="t('LabelUsername')"
+        @input="$emit('update:username', $event)" />
+      <v-text-field
+        :label="t('LabelAccesstoken')"
+        :persistent-placeholder="isBrowser"
+        :placeholder="isBrowser && password ? t('LabelStoredPassword') : ''"
+        :type="showPassword ? 'text' : 'password'"
+        @input="$emit('update:password', $event)">
+        <template #append>
+          <v-icon
+            role="button"
+            tabindex="0"
+            :aria-label="
+              showPassword ? t('LabelHidepassword') : t('LabelShowpassword')
+            "
+            @click="showPassword = !showPassword"
+            @keydown.enter="showPassword = !showPassword"
+            @keydown.space.prevent="showPassword = !showPassword">
+            {{ showPassword ? 'mdi-eye' : 'mdi-eye-off' }}
+          </v-icon>
         </template>
-        <OptionSyncStrategy
-          :value="strategy"
-          @input="$emit('update:strategy', $event)" />
-        <OptionNestedSync
-          v-if="isBrowser"
-          :value="nestedSync"
-          @input="$emit('update:nestedSync', $event)" />
-        <div
-          class="text-h6"
-          role="heading"
-          aria-level="3">
-          {{ t('LabelSyncOrderLinkwarden') }}
-        </div>
-        <div class="caption">
-          {{ t('DescriptionSyncOrderLinkwarden') }}
-        </div>
-        <v-switch
-          :input-value="syncOrder"
-          :aria-label="t('LabelSyncOrderLinkwarden')"
-          :label="t('LabelSyncOrderLinkwarden')"
-          dense
-          class="mt-0 pt-0"
-          @change="$emit('update:syncOrder', $event)" />
-      </v-card-text>
-    </v-card>
-
-    <v-card class="mb-4">
-      <v-card-title
-        id="danger"
-        class="text-h5"
+      </v-text-field>
+    </template>
+    <template
+      v-if="isBrowser"
+      #folder>
+      <v-text-field
+        :value="serverFolder"
+        :label="t('LabelServerfolder')"
+        :hint="t('DescriptionServerfolderlinkwarden')"
+        persistent-hint
+        @input="$emit('update:serverFolder', $event)" />
+    </template>
+    <template #sync>
+      <div
+        class="text-h6"
         role="heading"
-        aria-level="2">
-        <v-icon aria-hidden="true">
-          mdi-alert-circle
-        </v-icon>
-        {{ t('LabelOptionsDangerous') }}
-      </v-card-title>
-      <v-card-text>
-        <OptionDownloadLogs />
-        <OptionClientCert
-          v-if="isBrowser"
-          :value="includeCredentials"
-          @input="$emit('update:includeCredentials', $event)" />
-        <OptionAllowRedirects
-          :value="allowRedirects"
-          @input="$emit('update:allowRedirects', $event)" />
-        <OptionResetCache @click="$emit('reset')" />
-        <OptionFailsafe
-          :value="failsafe"
-          @input="$emit('update:failsafe', $event)" />
-        <OptionDeleteAccount @click="$emit('delete')" />
-      </v-card-text>
-    </v-card>
-  </v-container>
+        aria-level="3">
+        {{ t('LabelSyncOrderLinkwarden') }}
+      </div>
+      <div class="caption">
+        {{ t('DescriptionSyncOrderLinkwarden') }}
+      </div>
+      <v-switch
+        :input-value="syncOrder"
+        :aria-label="t('LabelSyncOrderLinkwarden')"
+        :label="t('LabelSyncOrderLinkwarden')"
+        dense
+        class="mt-0 pt-0"
+        @change="$emit('update:syncOrder', $event)" />
+    </template>
+    <template #advanced>
+      <OptionClientCert
+        v-if="isBrowser"
+        :value="includeCredentials"
+        @input="$emit('update:includeCredentials', $event)" />
+      <OptionAllowRedirects
+        :value="allowRedirects"
+        @input="$emit('update:allowRedirects', $event)" />
+    </template>
+  </OptionsLayout>
 </template>
 
 <script>
-import OptionSyncInterval from './OptionSyncInterval'
-import OptionResetCache from './OptionResetCache'
-import OptionSyncStrategy from './OptionSyncStrategy'
-import OptionDeleteAccount from './OptionDeleteAccount'
-import OptionSyncFolder from './OptionSyncFolder'
-import OptionNestedSync from './OptionNestedSync'
-import OptionFailsafe from './OptionFailsafe'
+import { commonOptionProps } from './optionProps'
+import OptionsLayout from './OptionsLayout'
 import OptionClientCert from './OptionClientCert'
 import OptionAllowRedirects from './OptionAllowRedirects'
-import OptionDownloadLogs from './OptionDownloadLogs'
-import OptionAllowNetwork from './native/OptionAllowNetwork'
-import OptionExportBookmarks from './OptionExportBookmarks.vue'
-import OptionAutoSync from './OptionAutoSync.vue'
-import OptionSyncIntervalEnabled from './OptionSyncIntervalEnabled.vue'
-import OptionSyncOnStartup from './OptionSyncOnStartup.vue'
-import OptionNotifyOnly from './OptionNotifyOnly.vue'
 
 export default {
   name: 'OptionsLinkwarden',
-  components: {
-    OptionSyncOnStartup,
-    OptionNotifyOnly,
-    OptionSyncIntervalEnabled,
-    OptionAutoSync,
-    OptionExportBookmarks,
-    OptionAllowNetwork,
-    OptionDownloadLogs,
-    OptionAllowRedirects,
-    OptionClientCert,
-    OptionFailsafe,
-    OptionSyncFolder,
-    OptionDeleteAccount,
-    OptionSyncStrategy,
-    OptionResetCache,
-    OptionSyncInterval,
-    OptionNestedSync,
+  components: { OptionsLayout, OptionClientCert, OptionAllowRedirects },
+  inheritAttrs: false,
+  props: {
+    ...commonOptionProps,
+    url: { type: String, default: '' },
+    username: { type: String, default: '' },
+    password: { type: String, default: '' },
+    serverFolder: { type: String, default: '' },
+    includeCredentials: Boolean,
+    allowRedirects: Boolean,
+    syncOrder: Boolean,
   },
-  props: [
-    'url',
-    'username',
-    'password',
-    'serverFolder',
-    'includeCredentials',
-    'serverRoot',
-    'localRoot',
-    'allowNetwork',
-    'syncInterval',
-    'strategy',
-    'nestedSync',
-    'ignorePinnedTabs',
-    'failsafe',
-    'allowRedirects',
-    'enabled',
-    'label',
-    'syncIntervalEnabled',
-    'syncOnStartupEnabled',
-    'notifyOnly',
-    'notificationsEnabled',
-    'syncOrder',
-  ],
   data() {
     return {
-      panels: [0, 1],
       showPassword: false,
-      showPassphrase: false,
     }
   },
   methods: {
@@ -276,5 +110,3 @@ export default {
   },
 }
 </script>
-
-<style scoped></style>
